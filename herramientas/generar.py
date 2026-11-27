@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Genera las páginas HTML estáticas de la web en el repositorio."""
 import math, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import figuras as fg
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SITE = "https://jofontji-lang.github.io/raices-de-la-ciencia/"
@@ -41,8 +43,18 @@ def cubierta(s):
 <text x="170" y="430" text-anchor="middle" fill="#FBF6EC" font-family="Jost,Helvetica,sans-serif" font-size="11" letter-spacing="3.5">JOSEP FONT JIMÉNEZ</text>
 </svg>'''
 
-def libro3d(s):
-    return f'<div class="libro3d"><div class="tapa">{cubierta(s)}</div><div class="cantos"></div></div>'
+def portada_img(r, ancho=600, eager=False):
+    carga = 'eager' if eager else 'lazy'
+    return (f'<picture><source type="image/webp" srcset="{r}assets/img/portada-600.webp 600w, {r}assets/img/portada-1084.webp 1084w" sizes="(max-width:720px) 70vw, 22rem">'
+            f'<img src="{r}assets/img/portada-600.jpg" width="600" height="803" alt="Cubierta de Etimologías matemáticas, de Josep Font Jiménez" loading="{carga}" decoding="async"></picture>')
+
+def libro3d(r, vivo=False, eager=False):
+    return f'<div class="libro3d{" vivo" if vivo else ""}"><div class="tapa">{portada_img(r, eager=eager)}</div><div class="cantos"></div></div>'
+
+def ga(r, nombre, clase='', vel=None, extra=''):
+    """Grabado del libro usado como marca de agua (máscara teñida con el color del texto)."""
+    v = f' data-vel="{vel}"' if vel is not None else ''
+    return f'<div class="ga {clase}"{v} aria-hidden="true" style="-webkit-mask-image:url({r}assets/img/grabados/{nombre}.webp);mask-image:url({r}assets/img/grabados/{nombre}.webp){extra}"></div>'
 
 def balanza(s, decorativa=False):
     aria = 'aria-hidden="true"' if decorativa else 'role="img" aria-label="Grabado de una balanza de dos platos"'
@@ -106,7 +118,7 @@ MONOGRAMA = '''<svg viewBox="0 0 240 300" aria-hidden="true">
 <path d="M120 52 V160 M120 160 C100 172 86 186 76 204 M120 160 C140 172 154 186 164 204 M120 160 V214 M120 104 C104 94 90 94 78 100 M120 86 C136 76 150 76 162 82" stroke-width="2" opacity=".9"/>
 </g>
 <text x="120" y="262" text-anchor="middle" fill="#FBF6EC" font-family="'Cormorant Garamond',Georgia,serif" font-size="30" font-style="italic">Josep Font Jiménez</text>
-<text x="120" y="286" text-anchor="middle" fill="#D9C59B" font-family="Jost,Helvetica,sans-serif" font-size="9" letter-spacing="3.5">PROFESOR DE MATEMÁTICAS · VALENCIA</text>
+<text x="120" y="286" text-anchor="middle" fill="#D9C59B" font-family="Jost,Helvetica,sans-serif" font-size="7.6" letter-spacing="2.2">PROFESOR DE MATEMÁTICAS · VALENCIA</text>
 </svg>'''
 
 MARCA_SVG = '<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" style="stroke:var(--granate)" stroke-width="1"/><path d="M17 5 V22 M17 22 C13 24 10 27 8 30 M17 22 C21 24 24 27 26 30 M17 22 V31 M17 14 C14 12 11 12 9 13 M17 11 C20 9 23 9 25 10" fill="none" style="stroke:var(--granate)" stroke-width="1.3" stroke-linecap="round"/></svg>'
@@ -172,6 +184,7 @@ def pagina(ruta, actual, titulo, desc, cuerpo):
 <link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-7a03ba.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r}assets/css/fuentes.css">
 <link rel="stylesheet" href="{r}assets/css/estilo.css">
+<script>document.documentElement.classList.add("js")</script>
 <script src="{r}assets/js/config.js" defer></script>
 <script src="{r}assets/js/web.js" defer></script>
 </head>
@@ -202,7 +215,7 @@ def bloque_pds():
     return f'''<div class="pds"><div class="izq"><p class="eyebrow">Semana 1 · Latín</p><p class="voz">cálculo</p><p class="pron">CÁL·CU·LO · SUSTANTIVO MASCULINO</p><p class="cadena"><span class="lat">calx, calcis</span><span class="glo">‘piedra caliza’</span><span class="fl">⟶</span><span class="lat">calculus</span><span class="glo">‘piedrecita’</span><span class="fl">⟶</span><span>cálculo</span></p><p>Para contar, los romanos movían piedrecitas sobre un tablero. Cada una era un <span class="lat">calculus</span>, diminutivo de <span class="lat">calx</span>, la piedra caliza. Quien hacía las cuentas era el <span class="lat">calculator</span>.</p><p style="color:var(--tinta-suave)">La palabra dejó atrás las piedras, pero no del todo: los médicos siguen llamando cálculos a las piedras del riñón. De la misma raíz vienen <em>cal</em> y <em>calcio</em>.</p></div><figure class="der" style="margin:0">{TABLERO}<figcaption>Tablero de contar: 1312 con siete piedrecitas</figcaption></figure></div>'''
 
 def bloque_estante(r):
-    vol1 = f'<article class="volumen"><a href="{r}libro/" style="display:grid;justify-items:center;width:100%" aria-label="Etimologías matemáticas"><div class="portadita">{cubierta("e")}</div></a><p class="n">Volumen I</p><h3>Etimologías matemáticas</h3><span class="estado">En revisión final · 2027</span></article>'
+    vol1 = f'<article class="volumen"><a href="{r}libro/" style="display:grid;justify-items:center;width:100%" aria-label="Etimologías matemáticas"><div class="portadita">{portada_img(r)}</div></a><p class="n">Volumen I</p><h3>Etimologías matemáticas</h3><span class="estado">En revisión final · 2027</span></article>'
     v2 = f'<article class="volumen"><div class="portadita">{portada_prep("βίος", "vida")}</div><p class="n">Volumen II</p><h3>Etimologías biológicas</h3><span class="estado prep">En preparación</span></article>'
     v3 = f'<article class="volumen"><div class="portadita">{portada_prep("φύσις", "naturaleza")}</div><p class="n">Volumen III</p><h3>Etimologías físicas y químicas</h3><span class="estado prep">En preparación</span></article>'
     return f'<div class="estante">{vol1}{v2}{v3}</div>'
@@ -214,8 +227,9 @@ def bloque_docentes(r):
 <article class="docente"><svg viewBox="0 0 52 52" fill="none" style="stroke:var(--granate)" stroke-width="1.2" aria-hidden="true"><path d="M8 44V12M18 44V8M28 44V14M38 44l-6-30 8-2 6 30z"/><path d="M4 44h44"/></svg><h3>Para la biblioteca</h3><p>Ejemplares para la biblioteca del centro y para los departamentos de matemáticas.</p><a class="mas" href="{r}contacto/">Consultar</a></article>
 </div>'''
 
-def bloque_boletin():
-    return '''<section class="boletin">
+def bloque_boletin(r=''):
+    return f'''<section class="boletin">
+  {ga(r, 'telar', 'der', vel=-0.12)}
   <span class="letra" aria-hidden="true">λ</span>
   <div class="wrap">
     <div>
@@ -239,9 +253,10 @@ def cinta():
     h = ''.join(f'<span><b>{a}</b><i>←</i><span>{b}</span></span>' for a, b in CINTA_PALABRAS)
     return f'<div class="cinta" aria-hidden="true"><div class="pista">{h}{h}</div></div>'
 
-def cab_vista(eyebrow, h1, entrada=''):
-    e = f'<p class="entrada">{entrada}</p>' if entrada else ''
-    return f'<section class="cab-vista"><div class="wrap"><p class="eyebrow">{eyebrow}</p><h1>{h1}</h1>{e}</div></section>'
+def cab_vista(eyebrow, h1, entrada='', grabado='', r=''):
+    e = f'<p class="entrada revela r2">{entrada}</p>' if entrada else ''
+    g = ga(r, grabado, 'der-cab', vel=-0.12) if grabado else ''
+    return f'<section class="cab-vista">{g}<div class="wrap"><p class="eyebrow revela">{eyebrow}</p><h1 class="revela r1">{h1}</h1>{e}</div></section>'
 
 PLIEGO = '''<div class="pliego" role="img" aria-label="Maqueta de una doble página del libro: apertura de capítulo y página con cuadro de raíces, definición y nota al margen">
   <div class="pagina">
@@ -277,41 +292,69 @@ PLIEGO = '''<div class="pliego" role="img" aria-label="Maqueta de una doble pág
 <div class="anotaciones"><span class="llamada">Apertura con cuadro y cita</span><span class="llamada">Cuadro de raíces</span><span class="llamada">Definición</span><span class="llamada">Nota al margen</span></div>'''
 
 # ---------------------------------------------------------------- páginas
+FLOTAN = [('pensare', 8, 14, 0, ''), ('γεωμετρία', 72, 10, 3, 'gr'), ('calculus', 16, 78, 6, ''), ('al-ŷabr', 84, 70, 9, ''),
+          ('ὑποτείνουσα', 44, 88, 12, 'gr'), ('fractio', 58, 22, 15, ''), ('ṣifr', 30, 40, 18, ''), ('μάθημα', 90, 38, 5, 'gr'),
+          ('quotiens', 4, 56, 11, ''), ('radix', 66, 56, 14, '')]
+
+ROTA = [('álgebra', 'al-ŷabr'), ('cálculo', 'calculus'), ('hipotenusa', 'ὑποτείνουσα'), ('cero', 'ṣifr'), ('geometría', 'γῆ + μέτρον'), ('pensar', 'pensare')]
+
+SALAS = [('I', 'El libro', 'Treinta y cuatro historias', 'libro/', 'kepler'),
+         ('II', 'La palabra', 'Una etimología por semana', 'palabra/', 'lira'),
+         ('III', 'La serie', 'Raíces de cada ciencia', 'serie/', 'capitel_jonico'),
+         ('IV', 'Docentes', 'Las palabras se enseñan', 'docentes/', 'pitagoras_campanas'),
+         ('V', 'El autor', 'Sin inventar nada', 'autor/', 'laurel')]
+
+
 def inicio(r):
     pliego = PLIEGO.replace('BALANZA', balanza('p', decorativa=True))
+    flotan = ''.join(f'<span class="{c}" style="left:{x}%;top:{y}%;animation-delay:-{d}s;font-size:{1.1 + (i % 3) * .35:.2f}rem">{w}</span>'
+                     for i, (w, x, y, d, c) in enumerate(FLOTAN))
+    rota = ''.join(f'<span{" class=\"on\"" if i == 0 else ""}><b>{a}</b> <i>←</i> <i>{b}</i></span>' for i, (a, b) in enumerate(ROTA))
+    salas = ''.join(f'<a class="sala revela r{i % 5}" href="{r}{h}"><span class="num">{n}</span><h3>{t}</h3><p>{sub}</p><span class="entrar">Entrar →</span>'
+                    f'<div class="fig ga" style="-webkit-mask-image:url({r}assets/img/grabados/{g}.webp);mask-image:url({r}assets/img/grabados/{g}.webp)"></div></a>' for i, (n, t, sub, h, g) in enumerate(SALAS))
     return f'''
 <section class="heroe">
+  {ga(r, 'sagitario', 'heroe-ga', vel=0.18)}
+  <div class="flotan" aria-hidden="true">{flotan}</div>
   <div class="wrap">
     <div>
       <p class="eyebrow aparece">Raíces de la ciencia · Volumen I</p>
       <h1 class="aparece d1">Etimologías <em>matemáticas</em></h1>
       <p class="sub aparece d2">De dónde vienen las palabras con que contamos, medimos y demostramos.</p>
+      <p class="rotulo aparece d2" aria-hidden="true"><span class="rotador">{rota}</span></p>
       <div class="acciones aparece d3">
         <a class="btn claro" href="{r}libro/">Descubrir el libro <span class="flecha">→</span></a>
-        <a class="btn linea-clara" href="#muestra">Ver una página</a>
-      </div>
-      <div class="meta aparece d3">
-        <span><b>34</b>capítulos</span>
-        <span><b>4</b>familias de raíces</span>
-        <span><b>2027</b>publicación</span>
+        <a class="btn linea-clara" href="#comprar">Dónde comprarlo</a>
       </div>
     </div>
     <div class="escena">
-      <div class="astrolabio">{astrolabio()}</div>
-      {libro3d('h')}
+      <div class="astrolabio" aria-hidden="true">{astrolabio()}</div>
+      {libro3d(r, vivo=True, eager=True)}
     </div>
   </div>
+  <a class="baja" href="#indice">Descubrir</a>
 </section>
 
 {cinta()}
 
-<section class="banda">
+<section class="banda ancla" id="indice">
+  <div class="wrap">
+    <div class="cabecera-sec">
+      <div><p class="eyebrow">Índice</p><h2>Cinco <em>puertas</em></h2></div>
+      <p>Cada palabra de las matemáticas guarda dentro una imagen antigua. Elige por dónde entrar.</p>
+    </div>
+    <nav class="indice-salas" aria-label="Secciones">{salas}</nav>
+  </div>
+</section>
+
+<section class="banda tostada">
+  {ga(r, 'statera', 'izq', vel=-0.1)}
   <div class="wrap tesis">
-    <figure class="grabado" style="margin:0">
+    <figure class="grabado revela dibuja-grupo" style="margin:0">
       {balanza('t')}
       <figcaption>Lat. <i>pendere</i>, ‘colgar, pesar’ · <i>pensare</i>, ‘pesar con cuidado’</figcaption>
     </figure>
-    <div>
+    <div class="revela r2">
       <p class="eyebrow">El hilo conductor</p>
       <h2>Pensar es pesar</h2>
       <div class="cuerpo">
@@ -326,62 +369,90 @@ def inicio(r):
   </div>
 </section>
 
-<section class="banda tostada ancla" id="muestra">
+<section class="panorama dibuja-grupo" aria-label="Curvas con nombre">
+  <div class="tira" data-vel="-0.35" data-eje="x">{fg.panorama_curvas()}</div>
+  <div class="wrap revela">
+    <span class="eyebrow">Curvas con nombre</span>
+    <blockquote>Cada curva tiene un nombre, y cada nombre, una historia.</blockquote>
+    <cite>Espiral, cicloide, lemniscata, cardioide, catenaria… del apéndice del libro</cite>
+  </div>
+</section>
+
+<section class="banda ancla" id="muestra">
+  {ga(r, 'kepler2', 'der', vel=0.12)}
   <div class="wrap">
     <div class="cabecera-sec">
       <div><p class="eyebrow">Dentro del libro</p><h2>Cada capítulo, <em>una historia</em></h2></div>
       <p>Apertura con un cuadro y una cita, cuadros de raíces, definiciones, figuras hechas a medida y una columna de notas al margen con anécdotas y grabados, al estilo de los diccionarios ilustrados antiguos.</p>
     </div>
-    {pliego}
+    <div class="revela">{pliego}</div>
+    <div class="cifras-g revela">
+      <div><b data-cuenta="34">34</b><span>capítulos</span></div>
+      <div><b data-cuenta="4">4</b><span>familias de raíces</span></div>
+      <div><b data-cuenta="450">450</b><span>páginas, aprox.</span></div>
+      <div><b data-cuenta="3">3</b><span>apéndices</span></div>
+    </div>
   </div>
 </section>
 
-<section class="banda">
+<section class="banda tostada">
+  {ga(r, 'anfora', 'der', vel=-0.14)}
   <div class="wrap">
     <div class="cabecera-sec">
       <div><p class="eyebrow">Las cuatro familias</p><h2>De la raíz <em>a la pizarra</em></h2></div>
       <p>Indoeuropeas, latinas, griegas y árabes. Elige una familia y sigue el camino de cada raíz hasta las palabras que usamos hoy en clase.</p>
     </div>
     <div class="pestanas" role="tablist" aria-label="Familias de raíces" id="pestanas"></div>
-    <div class="familias" id="familias" role="tabpanel"></div>
+    <div class="familias revela" id="familias" role="tabpanel"></div>
   </div>
 </section>
 
-<section class="banda tostada">
+<section class="banda">
+  {ga(r, 'lira', 'izq', vel=0.1)}
   <div class="wrap">
     <div class="cabecera-sec">
       <div><p class="eyebrow">Palabra de la semana</p><h2>Una palabra, <em>una historia</em></h2></div>
       <p>Cada semana, una etimología breve con su figura. En la web, en el boletín y en redes.</p>
     </div>
-    {bloque_pds()}
+    <div class="revela">{bloque_pds()}</div>
     <div class="acciones" style="margin-top:2rem"><a class="btn linea" href="{r}palabra/">Más palabras <span class="flecha">→</span></a></div>
   </div>
 </section>
 
-<section class="banda ancla" id="comprar">
+<section class="panorama grabados-friso" aria-label="Grabados del libro">
+  <div class="tira friso" data-vel="0.3" data-eje="x">{''.join(ga(r, g, 'item') for g in ['ancla','capitel_jonico','sagitario','kepler','lira','statera','telar','laurel','pavo','argos','catedral','anfora','pitagoras_campanas','kepler2'])}</div>
+  <div class="wrap revela">
+    <span class="eyebrow">Notas al margen</span>
+    <blockquote>Un ancla, una lira, una balanza: detrás de cada palabra, un objeto.</blockquote>
+    <cite>Grabados de las notas al margen del libro</cite>
+  </div>
+</section>
+
+<section class="banda tostada ancla" id="comprar">
   <div class="wrap">
     <div class="cabecera-sec">
       <div><p class="eyebrow">Formatos</p><h2>En papel, <em>o en pantalla</em></h2></div>
       <p>En tapa blanda o en ebook a color en Amazon, en PDF directamente desde esta web y en Google Play Libros.</p>
     </div>
-    {bloque_compra(r)}
+    <div class="revela">{bloque_compra(r)}</div>
   </div>
 </section>
 
-<section class="banda tostada">
+<section class="banda">
+  {ga(r, 'catedral', 'der', vel=-0.1)}
   <div class="wrap">
     <div class="cabecera-sec">
       <div><p class="eyebrow">La serie</p><h2>Raíces <em>de la ciencia</em></h2></div>
       <p>Cada ciencia tiene su vocabulario y cada palabra su historia. La serie las recorre ciencia por ciencia, con el mismo método y el mismo cuidado.</p>
     </div>
-    {bloque_estante(r)}
+    <div class="revela">{bloque_estante(r)}</div>
   </div>
 </section>
 
-<section class="banda">
+<section class="banda tostada">
   <div class="wrap autor">
-    <div class="monograma">{MONOGRAMA}</div>
-    <div>
+    <div class="monograma revela">{MONOGRAMA}</div>
+    <div class="revela r2">
       <p class="eyebrow">El autor</p>
       <blockquote style="margin-top:1rem">Contar la historia de las palabras y de las ideas a partir de las fuentes, sin inventar.</blockquote>
       <div class="bio">
@@ -392,26 +463,26 @@ def inicio(r):
   </div>
 </section>
 
-<section class="banda tostada">
+<section class="banda">
+  {ga(r, 'pitagoras_campanas', 'izq', vel=0.12)}
   <div class="wrap">
     <div class="cabecera-sec">
       <div><p class="eyebrow">Para docentes</p><h2>Las palabras <em>también se enseñan</em></h2></div>
       <p>Saber de dónde viene <em>hipotenusa</em> ayuda a entender qué es. Material para llevar las etimologías al aula de secundaria y bachillerato.</p>
     </div>
-    {bloque_docentes(r)}
+    <div class="revela">{bloque_docentes(r)}</div>
   </div>
 </section>
 
-{bloque_boletin()}
+{bloque_boletin(r)}
 '''
 
 def libro(r):
     return f'''
-{cab_vista('Raíces de la ciencia · Volumen I', 'Etimologías <em>matemáticas</em>', 'De dónde vienen las palabras con que contamos, medimos y demostramos.')}
+{cab_vista('Raíces de la ciencia · Volumen I', 'Etimologías <em>matemáticas</em>', 'De dónde vienen las palabras con que contamos, medimos y demostramos.', 'kepler', r)}
 <section class="banda"><div class="wrap ficha-libro">
   <div class="lado">
-    {libro3d('l')}
-    <p class="pie-cubierta">Cubierta provisional</p>
+    {libro3d(r, eager=True)}
     <dl class="datos">
       <dt>Autor</dt><dd>Josep Font Jiménez</dd>
       <dt>Serie</dt><dd>Raíces de la ciencia, vol. I</dd>
@@ -427,17 +498,9 @@ def libro(r):
     <p>Cada capítulo se abre con un cuadro y una cita, y sigue con cuadros de raíces, las definiciones de los términos matemáticos, figuras hechas a medida y una columna de notas al margen con anécdotas y grabados. Termina con un resumen. Al final, apéndices con curvas con nombre, superficies notables y el alfabeto griego, una bibliografía con fuentes primarias y un índice alfabético.</p>
     <h2>Para quién es</h2>
     <p>Para el profesorado y el alumnado de secundaria y bachillerato, para quien estudia matemáticas o humanidades, para quien prepara oposiciones y para cualquiera a quien le guste saber de dónde vienen las palabras.</p>
-    <h2>Algunos capítulos</h2>
-    <ul class="indice">
-      <li>Romper, separar y resolver</li>
-      <li>Igualdad, peso y equilibrio</li>
-      <li>Árboles, raíces y escalas</li>
-      <li>La herencia árabe</li>
-      <li>Nombres propios y mitos</li>
-      <li>Artefactos: los nombres de los instrumentos</li>
-      <li>El gerundivo: lo que ha de ser</li>
-      <li style="font-family:var(--f-sans);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)">y 27 capítulos más</li>
-    </ul>
+    <h2>Los 34 capítulos</h2>
+    <ol class="indice completo"><li><span class="nc">01</span>Sentarse, pisar y viajar</li><li><span class="nc">02</span>Operar: conducir, dar y arrastrar</li><li><span class="nc">03</span>Estar, poner, lanzar, correr y seguir</li><li><span class="nc">04</span>Tesis y factor: poner, hacer e ir</li><li><span class="nc">05</span>Llevar, conducir y lanzar</li><li><span class="nc">06</span>El ángulo: curvar, rodilla y filo</li><li><span class="nc">07</span>Romper, separar y resolver</li><li><span class="nc">08</span>Plegar y cortar</li><li><span class="nc">09</span>Ciclos y giros</li><li><span class="nc">10</span>Tender, tocar y verter</li><li><span class="nc">11</span>Rodar, doblar y pulir</li><li><span class="nc">12</span>Experiencia, evidencia y serie</li><li><span class="nc">13</span>Teorema y demostración</li><li><span class="nc">14</span>Conocer, enseñar, escribir y mostrar</li><li><span class="nc">15</span>Medir, mirar y cronometrar</li><li><span class="nc">16</span>Razón y lógos: contar, leer y padecer</li><li><span class="nc">17</span>Decir y demostrar</li><li><span class="nc">18</span>Número y cantidad</li><li><span class="nc">19</span>Igual, recto, pesado, bueno: los adjetivos griegos</li><li><span class="nc">20</span>Semejante, mayor y menor</li><li><span class="nc">21</span>Medio, parte y forma</li><li><span class="nc">22</span>Recto, otro, junto y lleno</li><li><span class="nc">23</span>Orden y totalidad</li><li><span class="nc">24</span>Igualdad, peso y equilibrio</li><li><span class="nc">25</span>Los números</li><li><span class="nc">26</span>Curvas, piedras y astros</li><li><span class="nc">27</span>Cuerpos y estructuras</li><li><span class="nc">28</span>Árboles, raíces y escalas</li><li><span class="nc">29</span>Círculo, cuerda y foco</li><li><span class="nc">30</span>Línea, punto y superficie</li><li><span class="nc">31</span>La herencia árabe</li><li><span class="nc">32</span>Nombres propios y mitos</li><li><span class="nc">33</span>Artefactos: los nombres de los instrumentos</li><li><span class="nc">34</span>El gerundivo: lo que ha de ser</li></ol>
+    <p style="color:var(--tinta-suave)">Y al final, apéndices con curvas con nombre, superficies notables y el alfabeto griego, bibliografía con fuentes primarias e índice alfabético.</p>
     <div class="formato" style="background:var(--papel-2);margin-top:1.5rem"><h3>Capítulo de muestra</h3><p style="color:var(--tinta-suave)">Un capítulo completo en PDF, gratis, para leer antes de comprar.</p><a class="btn linea" data-muestra data-raiz="{r}" aria-disabled="true" style="justify-self:start">Próximamente</a></div>
   </div>
 </div></section>
@@ -452,7 +515,7 @@ def libro(r):
 
 def serie(r):
     return f'''
-{cab_vista('La serie', 'Raíces <em>de la ciencia</em>', 'Cada ciencia tiene su vocabulario y cada palabra su historia. Familias de raíces, fuentes primarias y figuras hechas a medida, ciencia por ciencia.')}
+{cab_vista('La serie', 'Raíces <em>de la ciencia</em>', 'Cada ciencia tiene su vocabulario y cada palabra su historia. Familias de raíces, fuentes primarias y figuras hechas a medida, ciencia por ciencia.', 'capitel_jonico', r)}
 <section class="banda"><div class="wrap">{bloque_estante(r)}</div></section>
 <section class="banda tostada"><div class="wrap tesis">
   <div>
@@ -474,18 +537,18 @@ PALABRAS = [('Árabe', 'álgebra', 'Del árabe <span class="ar">al-ŷabr</span>,
 def palabra(r):
     arch = ''.join(f'<article><p class="n">{o}</p><h3 style="font-size:1.9rem;color:var(--granate)">{w}</h3><p>{t}</p></article>' for o, w, t in PALABRAS)
     return f'''
-{cab_vista('Palabra de la semana', 'Una palabra, <em>una historia</em>', 'Una etimología breve cada semana, con su figura y el enlace al capítulo del libro donde se cuenta entera.')}
+{cab_vista('Palabra de la semana', 'Una palabra, <em>una historia</em>', 'Una etimología breve cada semana, con su figura y el enlace al capítulo del libro donde se cuenta entera.', 'lira', r)}
 <section class="banda"><div class="wrap">
   {bloque_pds()}
   <h2 style="font-size:2.4rem;margin-top:4.5rem">Otras palabras</h2>
   <div class="archivo">{arch}</div>
 </div></section>
-{bloque_boletin()}
+{bloque_boletin(r)}
 '''
 
 def docentes(r):
     return f'''
-{cab_vista('Para docentes', 'Las palabras <em>también se enseñan</em>', 'Saber de dónde viene <i>hipotenusa</i> o <i>cociente</i> ayuda a entender qué significan. Material para el aula de secundaria y bachillerato.')}
+{cab_vista('Para docentes', 'Las palabras <em>también se enseñan</em>', 'Saber de dónde viene <i>hipotenusa</i> o <i>cociente</i> ayuda a entender qué significan. Material para el aula de secundaria y bachillerato.', 'pitagoras_campanas', r)}
 <section class="banda"><div class="wrap">{bloque_docentes(r)}</div></section>
 <section class="banda tostada"><div class="wrap tesis">
   <div>
@@ -502,7 +565,7 @@ def docentes(r):
 
 def autor(r):
     return f'''
-{cab_vista('El autor', 'Josep Font <em>Jiménez</em>')}
+{cab_vista('El autor', 'Josep Font <em>Jiménez</em>', 'laurel', r)}
 <section class="banda"><div class="wrap autor">
   <div class="monograma">{MONOGRAMA}</div>
   <div>
@@ -518,7 +581,7 @@ def autor(r):
 
 def contacto(r):
     return f'''
-{cab_vista('Contacto y prensa', 'Hablemos', 'Prensa y radio, librerías, colegios e institutos, charlas y presentaciones.')}
+{cab_vista('Contacto y prensa', 'Hablemos', 'Prensa y radio, librerías, colegios e institutos, charlas y presentaciones.', 'ancla', r)}
 <section class="banda"><div class="wrap contacto-grid">
   <div class="vias">
     <div class="via"><h3>Prensa y radio</h3><p>Entrevistas, colaboraciones y dosier de prensa con portada en alta resolución, sinopsis y biografía.</p></div>

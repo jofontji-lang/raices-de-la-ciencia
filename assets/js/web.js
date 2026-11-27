@@ -104,6 +104,56 @@
     sel('la');
   }
 
+  /* ---------------- Movimiento ---------------- */
+  var quieto=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Longitud de los trazos que se dibujan solos */
+  $$('.dibuja').forEach(function(p){try{p.style.setProperty('--l',Math.ceil(p.getTotalLength()))}catch(e){}});
+
+  /* Aparición al desplazarse */
+  var vigilar=$$('.revela, .dibuja-grupo, .cabecera-sec');
+  if('IntersectionObserver' in window && !quieto){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px',threshold:.06});
+    vigilar.forEach(function(el){io.observe(el)});
+  } else { vigilar.forEach(function(el){el.classList.add('visto')}) }
+
+  /* Cifras que cuentan */
+  $$('[data-cuenta]').forEach(function(el){
+    var fin=+el.getAttribute('data-cuenta');
+    if(quieto||!('IntersectionObserver' in window)){el.textContent=fin;return}
+    el.textContent='0';
+    var o=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;o.disconnect();
+      var t0=null;var paso=function(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1600);el.textContent=Math.round(fin*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(paso)};
+      requestAnimationFrame(paso)},{threshold:.5});
+    o.observe(el);
+  });
+
+  /* Paralaje de marcas de agua y panorámicas */
+  var capas=$$('[data-vel]');
+  if(capas.length && !quieto){
+    var pend=false;
+    var mover=function(){pend=false;var vh=innerHeight;
+      capas.forEach(function(el){var box=el.parentNode.getBoundingClientRect();if(box.bottom<-200||box.top>vh+200)return;
+        var c=(box.top+box.height/2-vh/2), v=+el.getAttribute('data-vel'), x=el.getAttribute('data-eje')==='x';
+        el.style.transform=x?'translateX(calc(-50% + '+(c*v)+'px))':'translateY('+(c*v)+'px)';});};
+    addEventListener('scroll',function(){if(!pend){pend=true;requestAnimationFrame(mover)}},{passive:true});
+    addEventListener('resize',mover);mover();
+  }
+
+  /* El libro sigue al ratón */
+  var esc=$('.heroe .escena'), lib=esc&&$('.libro3d',esc);
+  if(lib && !quieto && matchMedia('(pointer:fine)').matches){
+    esc.addEventListener('mousemove',function(e){var r=esc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      lib.style.transform='perspective(1400px) rotateY('+(-16+x*22)+'deg) rotateX('+(4-y*14)+'deg)'});
+    esc.addEventListener('mouseleave',function(){lib.style.transform=''});
+  }
+
+  /* Palabras que se suceden en el héroe */
+  $$('.rotador').forEach(function(r){
+    var sp=$$('span',r), i=0; if(sp.length<2||quieto)return;
+    setInterval(function(){var a=sp[i];a.classList.remove('on');a.classList.add('fuera');i=(i+1)%sp.length;var b=sp[i];b.classList.remove('fuera');b.classList.add('on');setTimeout(function(){a.classList.remove('fuera')},800)},2600);
+  });
+
   /* Año en el pie */
   $$('[data-anio]').forEach(function(el){el.textContent=new Date().getFullYear()});
 })();

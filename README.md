@@ -37,12 +37,13 @@ actualiza en uno o dos minutos.
 | `assets/js/` | Configuración (`config.js`) y comportamiento (`web.js`) |
 
 Las páginas HTML se generan con `python3 herramientas/generar.py`, que contiene los textos y
-los dibujos compartidos (cubierta, balanza, astrolabio). Si se cambia un texto, conviene
+los dibujos compartidos (balanza, astrolabio); `herramientas/figuras.py` dibuja las curvas con nombre.
+La portada (`assets/img/portada-*`) y los grabados de marca de agua (`assets/img/grabados/`) salen
+del repositorio del libro (`img/portada_libro.jpg` e `img/ilus/`). Si se cambia un texto, conviene
 cambiarlo en ese archivo y volver a ejecutarlo, para que no se pierda en la siguiente generación.
 
 ## Pendiente
 
-- Cubierta definitiva (la actual es provisional), grabados y figuras del libro.
 - Foto y biografía ampliada del autor.
 - Precios definitivos, enlaces de compra, correo público y herramienta del boletín.
 - Aviso legal y política de privacidad cuando haya formulario o venta directa.
