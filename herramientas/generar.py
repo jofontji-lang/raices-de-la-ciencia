@@ -125,6 +125,8 @@ MARCA_SVG = '<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17"
 
 TABLERO = '''<svg viewBox="0 0 300 220" role="img" aria-label="Tablero de contar con siete piedrecitas que forman el número 1312"><defs><pattern id="ht" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="3" style="stroke:var(--tinta)" stroke-width=".4"/></pattern></defs><rect x="10" y="20" width="280" height="180" fill="url(#ht)" style="stroke:var(--tinta)" stroke-width="1.2"/><rect x="22" y="32" width="256" height="156" style="fill:var(--papel-2);stroke:var(--tinta)" stroke-width=".8"/><g style="stroke:var(--tinta)" stroke-width=".7"><line x1="22" y1="71" x2="278" y2="71"/><line x1="22" y1="110" x2="278" y2="110"/><line x1="22" y1="149" x2="278" y2="149"/><line x1="150" y1="32" x2="150" y2="188" stroke-dasharray="3 3"/></g><g style="font-family:var(--f-display);fill:var(--gris)" font-size="16" text-anchor="middle"><text x="264" y="66">M</text><text x="264" y="105">C</text><text x="264" y="144">X</text><text x="264" y="183">I</text></g><g style="fill:var(--ladrillo);stroke:var(--tinta)" stroke-width=".6"><circle cx="48" cy="71" r="8"/><circle cx="48" cy="110" r="8"/><circle cx="70" cy="110" r="8"/><circle cx="92" cy="110" r="8"/><circle cx="48" cy="149" r="8"/><circle cx="48" cy="188" r="8"/><circle cx="70" cy="188" r="8"/></g><text x="150" y="14" text-anchor="middle" style="font-family:var(--f-sans);fill:var(--gris)" font-size="9" letter-spacing="2">MCCCXII · 1312</text></svg>'''
 
+TEMAS = ['Sentarse, pisar y viajar', 'Operar: conducir, dar y arrastrar', 'Estar, poner, lanzar, correr y seguir', 'Tesis y factor: poner, hacer e ir', 'Llevar, conducir y lanzar', 'El ángulo: curvar, rodilla y filo', 'Romper, separar y resolver', 'Plegar y cortar', 'Ciclos y giros', 'Tender, tocar y verter', 'Rodar, doblar y pulir', 'Experiencia, evidencia y serie', 'Teorema y demostración', 'Conocer, enseñar, escribir y mostrar', 'Medir, mirar y cronometrar', 'Razón y lógos: contar, leer y padecer', 'Decir y demostrar', 'Número y cantidad', 'Igual, recto, pesado, bueno: los adjetivos griegos', 'Semejante, mayor y menor', 'Medio, parte y forma', 'Recto, otro, junto y lleno', 'Orden y totalidad', 'Igualdad, peso y equilibrio', 'Los números', 'Curvas, piedras y astros', 'Cuerpos y estructuras', 'Árboles, raíces y escalas', 'Círculo, cuerda y foco', 'Línea, punto y superficie', 'La herencia árabe', 'Nombres propios y mitos', 'Artefactos: los nombres de los instrumentos', 'El gerundivo: lo que ha de ser']
+
 # ---------------------------------------------------------------- piezas
 NAV = [('libro', 'El libro'), ('serie', 'La serie'), ('palabra', 'Palabra de la semana'),
        ('docentes', 'Docentes'), ('autor', 'Autor'), ('contacto', 'Contacto')]
@@ -305,6 +307,24 @@ SALAS = [('I', 'El libro', 'Treinta y cuatro historias', 'libro/', 'kepler'),
          ('V', 'El autor', 'Sin inventar nada', 'autor/', 'laurel')]
 
 
+APERTURAS = [1, 2, 4, 6, 7, 8, 11, 14, 16, 21, 22, 24, 25, 26, 27, 29, 30]
+
+def galeria(r):
+    def tarjeta(n):
+        return (f'<figure class="apertura"><img src="{r}assets/img/aperturas/cap{n:02d}.webp" alt="" loading="lazy" decoding="async">'
+                f'<figcaption><span>Capítulo {n}</span>{TEMAS[n-1]}</figcaption></figure>')
+    t = ''.join(tarjeta(n) for n in APERTURAS)
+    return f'''<section class="galeria" aria-label="Aperturas de capítulo">
+  <div class="wrap">
+    <div class="cabecera-sec claro">
+      <div><p class="eyebrow">Las aperturas</p><h2>Cada capítulo se abre <em>con un cuadro</em></h2></div>
+      <p>Una pintura, un grabado o una lámina antigua abre cada historia, con una cita que la acompaña.</p>
+    </div>
+  </div>
+  <div class="carril"><div class="pista-gal">{t}{t.replace('<figure class="apertura">', '<figure class="apertura" aria-hidden="true">')}</div></div>
+</section>'''
+
+
 def inicio(r):
     pliego = PLIEGO.replace('BALANZA', balanza('p', decorativa=True))
     flotan = ''.join(f'<span class="{c}" style="left:{x}%;top:{y}%;animation-delay:-{d}s;font-size:{1.1 + (i % 3) * .35:.2f}rem">{w}</span>'
@@ -350,9 +370,9 @@ def inicio(r):
 <section class="banda tostada">
   {ga(r, 'statera', 'izq', vel=-0.1)}
   <div class="wrap tesis">
-    <figure class="grabado revela dibuja-grupo" style="margin:0">
-      {balanza('t')}
-      <figcaption>Lat. <i>pendere</i>, ‘colgar, pesar’ · <i>pensare</i>, ‘pesar con cuidado’</figcaption>
+    <figure class="lienzo revela" style="margin:0">
+      <div class="marco"><img src="{r}assets/img/aperturas/cap24.webp" alt="Apertura del capítulo 24: una mujer sostiene una balanza ante una mesa" loading="lazy" decoding="async" data-vel="-0.05"></div>
+      <figcaption>Apertura del capítulo 24 · <i>Igualdad, peso y equilibrio</i></figcaption>
     </figure>
     <div class="revela r2">
       <p class="eyebrow">El hilo conductor</p>
@@ -368,6 +388,8 @@ def inicio(r):
     </div>
   </div>
 </section>
+
+{galeria(r)}
 
 <section class="panorama dibuja-grupo" aria-label="Curvas con nombre">
   <div class="tira" data-vel="-0.35" data-eje="x">{fg.panorama_curvas()}</div>
@@ -404,6 +426,15 @@ def inicio(r):
     </div>
     <div class="pestanas" role="tablist" aria-label="Familias de raíces" id="pestanas"></div>
     <div class="familias revela" id="familias" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="panorama foto" aria-label="Geometría">
+  <div class="fondo" data-vel="-0.18"><img src="{r}assets/img/aperturas/cap15.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="wrap revela">
+    <span class="eyebrow">Geometría · <span class="gr" style="color:inherit">γῆ + μέτρον</span></span>
+    <blockquote>Medir la tierra</blockquote>
+    <cite>En Egipto, los tensadores de cuerda volvían a medir los campos después de cada crecida del Nilo</cite>
   </div>
 </section>
 
