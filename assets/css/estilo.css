@@ -552,3 +552,12 @@ footer{background:var(--noche-3)}
 
 .panorama.foto .eyebrow{color:var(--oro);text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .panorama.foto cite{text-shadow:0 1px 8px rgba(0,0,0,.7)}
+
+/* Capítulo de muestra */
+.barra-lectura{justify-content:center;margin-bottom:clamp(2rem,5vw,3.5rem)}
+.hojas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.5vw,2rem);max-width:68rem;margin:0 auto}
+.hoja{display:block;background:#FBF6EC;box-shadow:0 1px 0 #D8CBAE,0 26px 50px -24px var(--sombra),0 10px 20px -12px var(--sombra);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.hoja:hover{transform:translateY(-4px);box-shadow:0 1px 0 #D8CBAE,0 36px 60px -24px var(--sombra)}
+.hoja img{display:block;width:100%;height:auto}
+.hoja:first-child{grid-column:2}
+@media (max-width:720px){.hojas{grid-template-columns:minmax(0,1fr)}.hoja:first-child{grid-column:auto}}

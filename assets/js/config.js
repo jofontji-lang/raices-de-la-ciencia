@@ -24,7 +24,7 @@ window.RAICES = {
   },
 
   /* PDF gratuito con un capítulo de muestra, por ejemplo "muestras/capitulo.pdf" */
-  muestra: "",
+  muestra: "muestras/capitulo-07-romper-separar-y-resolver.pdf",
 
   /* Correo público de contacto. Si se rellena, aparece en la página de
      contacto y el formulario abre el correo del visitante con el mensaje escrito. */

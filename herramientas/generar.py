@@ -153,7 +153,7 @@ def pie(r):
   <div class="wrap">
     <div class="pie-sup">
       <div><b>Raíces de la ciencia</b><p style="max-width:22rem;line-height:1.6">Divulgación sobre el origen de las palabras de la ciencia, por Josep Font Jiménez.</p></div>
-      <div><h4>Libros</h4><ul><li><a href="{r}libro/">Etimologías matemáticas</a></li><li><a href="{r}serie/">La serie</a></li><li><a href="{r}palabra/">Palabra de la semana</a></li><li><a href="{r}libro/#comprar">Dónde comprarlo</a></li></ul></div>
+      <div><h4>Libros</h4><ul><li><a href="{r}libro/">Etimologías matemáticas</a></li><li><a href="{r}serie/">La serie</a></li><li><a href="{r}palabra/">Palabra de la semana</a></li><li><a href="{r}muestra/">Capítulo de muestra</a></li><li><a href="{r}libro/#comprar">Dónde comprarlo</a></li></ul></div>
       <div><h4>Información</h4><ul><li><a href="{r}docentes/">Para docentes</a></li><li><a href="{r}autor/">El autor</a></li><li><a href="{r}contacto/">Contacto y prensa</a></li></ul></div>
     </div>
     <div class="pie-inf"><span>© <span data-anio>2026</span> Josep Font Jiménez. Textos e ilustraciones de esta web, todos los derechos reservados.</span><span>Web sin cookies ni seguimiento</span></div>
@@ -344,7 +344,7 @@ def inicio(r):
       <p class="rotulo aparece d2" aria-hidden="true"><span class="rotador">{rota}</span></p>
       <div class="acciones aparece d3">
         <a class="btn claro" href="{r}libro/">Descubrir el libro <span class="flecha">→</span></a>
-        <a class="btn linea-clara" href="#comprar">Dónde comprarlo</a>
+        <a class="btn linea-clara" href="{r}muestra/">Leer un capítulo gratis</a>
       </div>
     </div>
     <div class="escena">
@@ -408,6 +408,7 @@ def inicio(r):
       <p>Apertura con un cuadro y una cita, cuadros de raíces, definiciones, figuras hechas a medida y una columna de notas al margen con anécdotas y grabados, al estilo de los diccionarios ilustrados antiguos.</p>
     </div>
     <div class="revela">{pliego}</div>
+    <div class="acciones" style="justify-content:center;margin-top:2.2rem"><a class="btn lleno" href="{r}muestra/">Leer el capítulo 7 completo <span class="flecha">→</span></a></div>
     <div class="cifras-g revela">
       <div><b data-cuenta="34">34</b><span>capítulos</span></div>
       <div><b data-cuenta="4">4</b><span>familias de raíces</span></div>
@@ -532,7 +533,7 @@ def libro(r):
     <h2>Los 34 capítulos</h2>
     <ol class="indice completo"><li><span class="nc">01</span>Sentarse, pisar y viajar</li><li><span class="nc">02</span>Operar: conducir, dar y arrastrar</li><li><span class="nc">03</span>Estar, poner, lanzar, correr y seguir</li><li><span class="nc">04</span>Tesis y factor: poner, hacer e ir</li><li><span class="nc">05</span>Llevar, conducir y lanzar</li><li><span class="nc">06</span>El ángulo: curvar, rodilla y filo</li><li><span class="nc">07</span>Romper, separar y resolver</li><li><span class="nc">08</span>Plegar y cortar</li><li><span class="nc">09</span>Ciclos y giros</li><li><span class="nc">10</span>Tender, tocar y verter</li><li><span class="nc">11</span>Rodar, doblar y pulir</li><li><span class="nc">12</span>Experiencia, evidencia y serie</li><li><span class="nc">13</span>Teorema y demostración</li><li><span class="nc">14</span>Conocer, enseñar, escribir y mostrar</li><li><span class="nc">15</span>Medir, mirar y cronometrar</li><li><span class="nc">16</span>Razón y lógos: contar, leer y padecer</li><li><span class="nc">17</span>Decir y demostrar</li><li><span class="nc">18</span>Número y cantidad</li><li><span class="nc">19</span>Igual, recto, pesado, bueno: los adjetivos griegos</li><li><span class="nc">20</span>Semejante, mayor y menor</li><li><span class="nc">21</span>Medio, parte y forma</li><li><span class="nc">22</span>Recto, otro, junto y lleno</li><li><span class="nc">23</span>Orden y totalidad</li><li><span class="nc">24</span>Igualdad, peso y equilibrio</li><li><span class="nc">25</span>Los números</li><li><span class="nc">26</span>Curvas, piedras y astros</li><li><span class="nc">27</span>Cuerpos y estructuras</li><li><span class="nc">28</span>Árboles, raíces y escalas</li><li><span class="nc">29</span>Círculo, cuerda y foco</li><li><span class="nc">30</span>Línea, punto y superficie</li><li><span class="nc">31</span>La herencia árabe</li><li><span class="nc">32</span>Nombres propios y mitos</li><li><span class="nc">33</span>Artefactos: los nombres de los instrumentos</li><li><span class="nc">34</span>El gerundivo: lo que ha de ser</li></ol>
     <p style="color:var(--tinta-suave)">Y al final, apéndices con curvas con nombre, superficies notables y el alfabeto griego, bibliografía con fuentes primarias e índice alfabético.</p>
-    <div class="formato" style="background:var(--papel-2);margin-top:1.5rem"><h3>Capítulo de muestra</h3><p style="color:var(--tinta-suave)">Un capítulo completo en PDF, gratis, para leer antes de comprar.</p><a class="btn linea" data-muestra data-raiz="{r}" aria-disabled="true" style="justify-self:start">Próximamente</a></div>
+    <div class="formato" style="background:var(--papel-2);margin-top:1.5rem"><h3>Capítulo de muestra</h3><p style="color:var(--tinta-suave)">El capítulo 7, <i>Romper, separar y resolver</i>, completo y gratis: léelo aquí o descárgalo en PDF.</p><div class="acciones"><a class="btn lleno" href="{r}muestra/">Leer el capítulo <span class="flecha">→</span></a><a class="btn linea" href="{r}muestras/capitulo-07-romper-separar-y-resolver.pdf" download>Descargar PDF</a></div></div>
   </div>
 </div></section>
 <section class="banda tostada ancla" id="comprar"><div class="wrap">
@@ -610,6 +611,23 @@ def autor(r):
 </div></section>
 '''
 
+def muestra(r):
+    paginas = ''.join(f'<a class="hoja revela" href="{r}assets/img/muestra/p{i:02d}.webp" target="_blank" rel="noopener" aria-label="Página {i} a tamaño completo"><img src="{r}assets/img/muestra/p{i:02d}.webp" width="1075" height="1521" alt="Capítulo 7, página {i}" loading="{"eager" if i < 3 else "lazy"}" decoding="async"></a>' for i in range(1, 14))
+    return f'''
+{cab_vista('Capítulo de muestra · Capítulo 7', 'Romper, separar <em>y resolver</em>', 'De la raíz indoeuropea que significa romper salen la fracción, el fractal y la infracción. Un capítulo completo, gratis, tal como aparece en el libro.', 'kepler2', r)}
+<section class="banda tostada lectura">
+  <div class="wrap">
+    <div class="acciones barra-lectura revela">
+      <a class="btn lleno" href="{r}muestras/capitulo-07-romper-separar-y-resolver.pdf" download>Descargar el PDF <span class="flecha">↓</span></a>
+      <a class="btn linea" href="{r}libro/#comprar">Dónde comprar el libro</a>
+    </div>
+    <div class="hojas">{paginas}</div>
+    <p class="nota-compra" style="text-align:center;margin-inline:auto">Pulsa en una página para verla a tamaño completo.</p>
+  </div>
+</section>
+{bloque_boletin(r)}
+'''
+
 def contacto(r):
     return f'''
 {cab_vista('Contacto y prensa', 'Hablemos', 'Prensa y radio, librerías, colegios e institutos, charlas y presentaciones.', 'ancla', r)}
@@ -647,6 +665,7 @@ pagina('serie/index.html', 'serie', 'La serie', 'La serie «Raíces de la cienci
 pagina('palabra/index.html', 'palabra', 'Palabra de la semana', 'Cada semana, la etimología de una palabra de las matemáticas, con su figura.', palabra)
 pagina('docentes/index.html', 'docentes', 'Para docentes', 'Etimologías matemáticas en el aula de secundaria y bachillerato: fichas, charlas y ejemplares para la biblioteca.', docentes)
 pagina('autor/index.html', 'autor', 'El autor', 'Josep Font Jiménez, profesor de matemáticas de secundaria en Valencia y autor de la serie «Raíces de la ciencia».', autor)
+pagina('muestra/index.html', 'muestra', 'Capítulo de muestra', 'Lee gratis el capítulo 7 de Etimologías matemáticas, «Romper, separar y resolver»: fracción, fractal, discriminante, disolver y más.', muestra)
 pagina('contacto/index.html', 'contacto', 'Contacto y prensa', 'Contacto para prensa y radio, librerías, centros educativos, charlas y presentaciones.', contacto)
 pagina('404.html', '404', 'Página no encontrada', DESC, no_encontrada)
 print('ok')
