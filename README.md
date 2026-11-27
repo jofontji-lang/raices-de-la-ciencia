@@ -33,6 +33,8 @@ actualiza en uno o dos minutos.
 | `docentes/` | Para docentes |
 | `autor/` | El autor |
 | `contacto/` | Contacto y prensa |
+| `explorador/` | Explorador de palabras (léxico del libro en `assets/datos/lexico.json`) |
+| `muestra/` | Lector del capítulo 7 (páginas en `assets/img/muestra/`, PDF en `muestras/`) |
 | `assets/css/` | Estilos (`estilo.css`) y fuentes (`fuentes.css`) |
 | `assets/js/` | Configuración (`config.js`) y comportamiento (`web.js`) |
 
@@ -42,10 +44,23 @@ La portada (`assets/img/portada-*`) y los grabados de marca de agua (`assets/img
 del repositorio del libro (`img/portada_libro.jpg` e `img/ilus/`). Si se cambia un texto, conviene
 cambiarlo en ese archivo y volver a ejecutarlo, para que no se pierda en la siguiente generación.
 
+## Léxico del explorador
+
+`assets/datos/lexico.json` se genera a partir de los capítulos LaTeX del libro (macros `\defitem` y `\raiz`):
+
+    python3 herramientas/extraer_lexico.py RUTA/A/etimolog-as
+
+No contiene nada que no esté en el libro. Si el libro cambia, se vuelve a ejecutar y se sube el JSON.
+
+## Nuevos volúmenes
+
+Los volúmenes de la serie están en la lista `VOLUMENES` de `herramientas/generar.py`. Al añadir uno o cambiar
+su estado, se regenera la web y aparecen en la serie, la portada y el pie.
+
 ## Pendiente
 
 - Foto y biografía ampliada del autor.
-- Precios definitivos, enlaces de compra, correo público y herramienta del boletín.
+- Precios definitivos, enlaces de compra, correo público, herramienta del boletín y redes sociales (todo en `config.js`).
 - Aviso legal y política de privacidad cuando haya formulario o venta directa.
 - Dominio propio, si se quiere (por ejemplo, raicesdelaciencia.es).
 

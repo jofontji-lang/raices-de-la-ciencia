@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://jofontji-lang.github.io/raices-de-la-ciencia/sitemap.xml

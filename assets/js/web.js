@@ -154,6 +154,12 @@
     setInterval(function(){var a=sp[i];a.classList.remove('on');a.classList.add('fuera');i=(i+1)%sp.length;var b=sp[i];b.classList.remove('fuera');b.classList.add('on');setTimeout(function(){a.classList.remove('fuera')},800)},2600);
   });
 
+  /* Redes sociales en el pie */
+  var NOM={instagram:'Instagram',youtube:'YouTube',tiktok:'TikTok',bluesky:'Bluesky',x:'X'};
+  $$('[data-redes]').forEach(function(ul){var R=C.redes||{},h='';
+    Object.keys(R).forEach(function(k){if(R[k])h+='<li><a href="'+R[k]+'" rel="me noopener" target="_blank">'+(NOM[k]||k)+'</a></li>'});
+    if(h){ul.innerHTML=h}else{ul.hidden=true}});
+
   /* Año en el pie */
   $$('[data-anio]').forEach(function(el){el.textContent=new Date().getFullYear()});
 })();

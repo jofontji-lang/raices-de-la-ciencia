@@ -32,5 +32,14 @@ window.RAICES = {
 
   /* Dirección del formulario del boletín (Buttondown, MailerLite…).
      Si se rellena, el formulario envía ahí el correo del suscriptor. */
-  boletin: ""
+  boletin: "",
+
+  /* Redes sociales (solo se muestran las que tengan enlace) */
+  redes: {
+    instagram: "",
+    youtube:   "",
+    tiktok:    "",
+    bluesky:   "",
+    x:         ""
+  }
 };

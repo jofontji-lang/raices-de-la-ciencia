@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Genera las páginas HTML estáticas de la web en el repositorio."""
-import math, os, sys
+import math, os, re, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import figuras as fg
 
@@ -125,10 +125,17 @@ MARCA_SVG = '<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17"
 
 TABLERO = '''<svg viewBox="0 0 300 220" role="img" aria-label="Tablero de contar con siete piedrecitas que forman el número 1312"><defs><pattern id="ht" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="3" style="stroke:var(--tinta)" stroke-width=".4"/></pattern></defs><rect x="10" y="20" width="280" height="180" fill="url(#ht)" style="stroke:var(--tinta)" stroke-width="1.2"/><rect x="22" y="32" width="256" height="156" style="fill:var(--papel-2);stroke:var(--tinta)" stroke-width=".8"/><g style="stroke:var(--tinta)" stroke-width=".7"><line x1="22" y1="71" x2="278" y2="71"/><line x1="22" y1="110" x2="278" y2="110"/><line x1="22" y1="149" x2="278" y2="149"/><line x1="150" y1="32" x2="150" y2="188" stroke-dasharray="3 3"/></g><g style="font-family:var(--f-display);fill:var(--gris)" font-size="16" text-anchor="middle"><text x="264" y="66">M</text><text x="264" y="105">C</text><text x="264" y="144">X</text><text x="264" y="183">I</text></g><g style="fill:var(--ladrillo);stroke:var(--tinta)" stroke-width=".6"><circle cx="48" cy="71" r="8"/><circle cx="48" cy="110" r="8"/><circle cx="70" cy="110" r="8"/><circle cx="92" cy="110" r="8"/><circle cx="48" cy="149" r="8"/><circle cx="48" cy="188" r="8"/><circle cx="70" cy="188" r="8"/></g><text x="150" y="14" text-anchor="middle" style="font-family:var(--f-sans);fill:var(--gris)" font-size="9" letter-spacing="2">MCCCXII · 1312</text></svg>'''
 
+# Volúmenes de la serie: añadir aquí los nuevos y regenerar.
+VOLUMENES = [
+    {'n': 'I', 'titulo': 'Etimologías matemáticas', 'sub': 'De dónde vienen las palabras con que contamos, medimos y demostramos', 'estado': 'En revisión final · 2027', 'ruta': 'libro/', 'gr': None, 'glo': None},
+    {'n': 'II', 'titulo': 'Etimologías biológicas', 'sub': '', 'estado': 'En preparación', 'ruta': None, 'gr': 'βίος', 'glo': 'vida'},
+    {'n': 'III', 'titulo': 'Etimologías físicas y químicas', 'sub': '', 'estado': 'En preparación', 'ruta': None, 'gr': 'φύσις', 'glo': 'naturaleza'},
+]
+
 TEMAS = ['Sentarse, pisar y viajar', 'Operar: conducir, dar y arrastrar', 'Estar, poner, lanzar, correr y seguir', 'Tesis y factor: poner, hacer e ir', 'Llevar, conducir y lanzar', 'El ángulo: curvar, rodilla y filo', 'Romper, separar y resolver', 'Plegar y cortar', 'Ciclos y giros', 'Tender, tocar y verter', 'Rodar, doblar y pulir', 'Experiencia, evidencia y serie', 'Teorema y demostración', 'Conocer, enseñar, escribir y mostrar', 'Medir, mirar y cronometrar', 'Razón y lógos: contar, leer y padecer', 'Decir y demostrar', 'Número y cantidad', 'Igual, recto, pesado, bueno: los adjetivos griegos', 'Semejante, mayor y menor', 'Medio, parte y forma', 'Recto, otro, junto y lleno', 'Orden y totalidad', 'Igualdad, peso y equilibrio', 'Los números', 'Curvas, piedras y astros', 'Cuerpos y estructuras', 'Árboles, raíces y escalas', 'Círculo, cuerda y foco', 'Línea, punto y superficie', 'La herencia árabe', 'Nombres propios y mitos', 'Artefactos: los nombres de los instrumentos', 'El gerundivo: lo que ha de ser']
 
 # ---------------------------------------------------------------- piezas
-NAV = [('libro', 'El libro'), ('serie', 'La serie'), ('palabra', 'Palabra de la semana'),
+NAV = [('libro', 'El libro'), ('explorador', 'Explorador'), ('muestra', 'Leer gratis'), ('serie', 'La serie'), ('palabra', 'Palabra de la semana'),
        ('docentes', 'Docentes'), ('autor', 'Autor'), ('contacto', 'Contacto')]
 
 def cabecera(r, actual):
@@ -149,23 +156,51 @@ def cabecera(r, actual):
 </header>'''
 
 def pie(r):
+    vols = ''.join(f'<li><span>Vol. {v["n"]}</span>' + (f'<a href="{r}{v["ruta"]}">{v["titulo"]}</a>' if v['ruta'] else v['titulo']) + f'<small>{v["estado"]}</small></li>' for v in VOLUMENES)
     return f'''<footer>
   <div class="wrap">
-    <div class="pie-sup">
-      <div><b>Raíces de la ciencia</b><p style="max-width:22rem;line-height:1.6">Divulgación sobre el origen de las palabras de la ciencia, por Josep Font Jiménez.</p></div>
-      <div><h4>Libros</h4><ul><li><a href="{r}libro/">Etimologías matemáticas</a></li><li><a href="{r}serie/">La serie</a></li><li><a href="{r}palabra/">Palabra de la semana</a></li><li><a href="{r}muestra/">Capítulo de muestra</a></li><li><a href="{r}libro/#comprar">Dónde comprarlo</a></li></ul></div>
-      <div><h4>Información</h4><ul><li><a href="{r}docentes/">Para docentes</a></li><li><a href="{r}autor/">El autor</a></li><li><a href="{r}contacto/">Contacto y prensa</a></li></ul></div>
+    <div class="sello">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="32" cy="32" r="26.5" fill="none" stroke="currentColor" stroke-width=".4"/><path d="M32 12 V42 M32 42 C25 45 20 49 17 54 M32 42 C39 45 44 49 47 54 M32 42 V56 M32 27 C27 23 22 23 18 25 M32 21 C37 17 42 17 46 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <div><b>Raíces de la ciencia</b><p>Una serie de divulgación de Josep Font Jiménez sobre el origen de las palabras de la ciencia.</p></div>
     </div>
-    <div class="pie-inf"><span>© <span data-anio>2026</span> Josep Font Jiménez. Textos e ilustraciones de esta web, todos los derechos reservados.</span><span>Web sin cookies ni seguimiento</span></div>
+    <div class="pie-sup">
+      <div><h4>La serie</h4><ul class="vols">{vols}</ul></div>
+      <div><h4>Leer y explorar</h4><ul><li><a href="{r}muestra/">Capítulo de muestra</a></li><li><a href="{r}explorador/">Explorador de palabras</a></li><li><a href="{r}palabra/">Palabra de la semana</a></li><li><a href="{r}libro/#comprar">Dónde comprarlo</a></li></ul></div>
+      <div><h4>Información</h4><ul><li><a href="{r}docentes/">Para docentes</a></li><li><a href="{r}autor/">El autor</a></li><li><a href="{r}contacto/">Contacto y prensa</a></li></ul><ul class="redes" data-redes></ul></div>
+    </div>
+    <div class="pie-inf"><span>© <span data-anio>2026</span> Josep Font Jiménez. Textos, grabados y figuras de esta web, todos los derechos reservados.</span><span>Web sin cookies ni seguimiento</span></div>
   </div>
 </footer>'''
 
-def pagina(ruta, actual, titulo, desc, cuerpo):
+AUTOR = {'@type': 'Person', '@id': SITE + 'autor/#persona', 'name': 'Josep Font Jiménez', 'jobTitle': 'Profesor de matemáticas de secundaria', 'url': SITE + 'autor/'}
+SERIE = {'@type': 'BookSeries', '@id': SITE + 'serie/#serie', 'name': 'Raíces de la ciencia', 'author': {'@id': AUTOR['@id']}, 'inLanguage': 'es', 'url': SITE + 'serie/'}
+LIBRO = {'@type': 'Book', '@id': SITE + 'libro/#libro', 'name': 'Etimologías matemáticas', 'alternativeHeadline': 'De dónde vienen las palabras con que contamos, medimos y demostramos',
+         'author': {'@id': AUTOR['@id']}, 'inLanguage': 'es', 'isPartOf': {'@id': SERIE['@id']}, 'position': 1, 'url': SITE + 'libro/', 'image': SITE + 'assets/img/portada-1084.webp',
+         'genre': 'Divulgación científica', 'about': ['Etimología', 'Matemáticas', 'Historia de la ciencia'],
+         'description': 'Las palabras de las matemáticas agrupadas por familias de raíces indoeuropeas, latinas, griegas y árabes, en 34 capítulos.'}
+WEB = {'@type': 'WebSite', '@id': SITE + '#web', 'name': 'Raíces de la ciencia', 'url': SITE, 'inLanguage': 'es', 'publisher': {'@id': AUTOR['@id']},
+       'potentialAction': {'@type': 'SearchAction', 'target': SITE + 'explorador/?q={busqueda}', 'query-input': 'required name=busqueda'}}
+
+def ld(actual, titulo, url):
+    g = [WEB, AUTOR, SERIE, LIBRO]
+    if actual != 'inicio':
+        g.append({'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Raíces de la ciencia', 'item': SITE},
+                                                                {'@type': 'ListItem', 'position': 2, 'name': titulo, 'item': url}]})
+    if actual == 'explorador':
+        g.append({'@type': 'DefinedTermSet', 'name': 'Léxico de Etimologías matemáticas', 'url': url, 'inLanguage': 'es', 'isPartOf': {'@id': LIBRO['@id']}})
+    if actual == 'muestra':
+        g.append({'@type': 'Chapter', 'name': 'Romper, separar y resolver', 'position': 7, 'isPartOf': {'@id': LIBRO['@id']}, 'url': url, 'isAccessibleForFree': True,
+                  'encoding': {'@type': 'MediaObject', 'contentUrl': SITE + 'muestras/capitulo-07-romper-separar-y-resolver.pdf', 'encodingFormat': 'application/pdf'}})
+    return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False) + '</script>'
+
+PAGINAS_MAPA = []
+
+def pagina(ruta, actual, titulo, desc, cuerpo, js=''):
     r = '/raices-de-la-ciencia/' if actual == '404' else '../' * ruta.count('/')
     url = SITE + ruta.replace('index.html', '')
     t = titulo if actual == 'inicio' else f'{titulo} · Raíces de la ciencia'
     html = f'''<!doctype html>
-<html lang="es">
+<html lang="es" data-raiz="{r}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -174,6 +209,10 @@ def pagina(ruta, actual, titulo, desc, cuerpo):
 <meta name="author" content="Josep Font Jiménez">
 <meta name="theme-color" content="#6E2B1F">
 <link rel="canonical" href="{url}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cubierta de Etimologías matemáticas, de Josep Font Jiménez">
+{ld(actual, titulo, url) if actual != "404" else ""}
 <meta property="og:type" content="{'book' if actual == 'libro' else 'website'}">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Raíces de la ciencia">
@@ -184,11 +223,12 @@ def pagina(ruta, actual, titulo, desc, cuerpo):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{r}assets/img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-7a03ba.woff2" as="font" type="font/woff2" crossorigin>
+{f'<link rel="preload" as="image" href="{r}assets/img/portada-600.webp" type="image/webp">' if actual in ("inicio", "libro") else ""}
 <link rel="stylesheet" href="{r}assets/css/fuentes.css">
 <link rel="stylesheet" href="{r}assets/css/estilo.css">
 <script>document.documentElement.classList.add("js")</script>
 <script src="{r}assets/js/config.js" defer></script>
-<script src="{r}assets/js/web.js" defer></script>
+<script src="{r}assets/js/web.js" defer></script>{js and f'\n<script src="{r}assets/js/{js}" defer></script>' or ''}
 </head>
 <body>
 {cabecera(r, actual)}
@@ -199,6 +239,7 @@ def pagina(ruta, actual, titulo, desc, cuerpo):
 </body>
 </html>
 '''
+    if actual != '404': PAGINAS_MAPA.append(url)
     dest = os.path.join(OUT, ruta)
     os.makedirs(os.path.dirname(dest) or OUT, exist_ok=True)
     open(dest, 'w', encoding='utf-8').write(html)
@@ -217,10 +258,16 @@ def bloque_pds():
     return f'''<div class="pds"><div class="izq"><p class="eyebrow">Semana 1 · Latín</p><p class="voz">cálculo</p><p class="pron">CÁL·CU·LO · SUSTANTIVO MASCULINO</p><p class="cadena"><span class="lat">calx, calcis</span><span class="glo">‘piedra caliza’</span><span class="fl">⟶</span><span class="lat">calculus</span><span class="glo">‘piedrecita’</span><span class="fl">⟶</span><span>cálculo</span></p><p>Para contar, los romanos movían piedrecitas sobre un tablero. Cada una era un <span class="lat">calculus</span>, diminutivo de <span class="lat">calx</span>, la piedra caliza. Quien hacía las cuentas era el <span class="lat">calculator</span>.</p><p style="color:var(--tinta-suave)">La palabra dejó atrás las piedras, pero no del todo: los médicos siguen llamando cálculos a las piedras del riñón. De la misma raíz vienen <em>cal</em> y <em>calcio</em>.</p></div><figure class="der" style="margin:0">{TABLERO}<figcaption>Tablero de contar: 1312 con siete piedrecitas</figcaption></figure></div>'''
 
 def bloque_estante(r):
-    vol1 = f'<article class="volumen"><a href="{r}libro/" style="display:grid;justify-items:center;width:100%" aria-label="Etimologías matemáticas"><div class="portadita">{portada_img(r)}</div></a><p class="n">Volumen I</p><h3>Etimologías matemáticas</h3><span class="estado">En revisión final · 2027</span></article>'
-    v2 = f'<article class="volumen"><div class="portadita">{portada_prep("βίος", "vida")}</div><p class="n">Volumen II</p><h3>Etimologías biológicas</h3><span class="estado prep">En preparación</span></article>'
-    v3 = f'<article class="volumen"><div class="portadita">{portada_prep("φύσις", "naturaleza")}</div><p class="n">Volumen III</p><h3>Etimologías físicas y químicas</h3><span class="estado prep">En preparación</span></article>'
-    return f'<div class="estante">{vol1}{v2}{v3}</div>'
+    out = []
+    for v in VOLUMENES:
+        if v['ruta']:
+            port = f'<a href="{r}{v["ruta"]}" style="display:grid;justify-items:center;width:100%" aria-label="{v["titulo"]}"><div class="portadita">{portada_img(r)}</div></a>'
+            cls = ''
+        else:
+            port = f'<div class="portadita">{portada_prep(v["gr"], v["glo"])}</div>'
+            cls = ' prep'
+        out.append(f'<article class="volumen"><p class="n">Volumen {v["n"]}</p>{port}<h3>{v["titulo"]}</h3><span class="estado{cls}">{v["estado"]}</span></article>')
+    return '<div class="estante">' + ''.join(out) + '</div>'
 
 def bloque_docentes(r):
     return f'''<div class="docentes">
@@ -255,10 +302,12 @@ def cinta():
     h = ''.join(f'<span><b>{a}</b><i>←</i><span>{b}</span></span>' for a, b in CINTA_PALABRAS)
     return f'<div class="cinta" aria-hidden="true"><div class="pista">{h}{h}</div></div>'
 
-def cab_vista(eyebrow, h1, entrada='', grabado='', r=''):
+def cab_vista(eyebrow, h1, entrada='', grabado='', r='', miga=None):
     e = f'<p class="entrada revela r2">{entrada}</p>' if entrada else ''
     g = ga(r, grabado, 'der-cab', vel=-0.12) if grabado else ''
-    return f'<section class="cab-vista">{g}<div class="wrap"><p class="eyebrow revela">{eyebrow}</p><h1 class="revela r1">{h1}</h1>{e}</div></section>'
+    m = miga or re.sub(r'<[^>]+>', '', h1)
+    nav = f'<nav class="migas" aria-label="Estás en"><a href="{r or "./"}">Raíces de la ciencia</a><span aria-hidden="true">›</span><span aria-current="page">{m}</span></nav>'
+    return f'<section class="cab-vista">{g}<div class="wrap">{nav}<p class="eyebrow revela">{eyebrow}</p><h1 class="revela r1">{h1}</h1>{e}<div class="filete" aria-hidden="true"><svg viewBox="0 0 120 12"><path d="M0 6h48M72 6h48" stroke="currentColor" stroke-width=".8"/><circle cx="60" cy="6" r="3.2" fill="none" stroke="currentColor"/><circle cx="51" cy="6" r="1.2" fill="currentColor"/><circle cx="69" cy="6" r="1.2" fill="currentColor"/></svg></div></div></section>'
 
 PLIEGO = '''<div class="pliego" role="img" aria-label="Maqueta de una doble página del libro: apertura de capítulo y página con cuadro de raíces, definición y nota al margen">
   <div class="pagina">
@@ -333,14 +382,16 @@ def inicio(r):
     salas = ''.join(f'<a class="sala revela r{i % 5}" href="{r}{h}"><span class="num">{n}</span><h3>{t}</h3><p>{sub}</p><span class="entrar">Entrar →</span>'
                     f'<div class="fig ga" style="-webkit-mask-image:url({r}assets/img/grabados/{g}.webp);mask-image:url({r}assets/img/grabados/{g}.webp)"></div></a>' for i, (n, t, sub, h, g) in enumerate(SALAS))
     return f'''
-<section class="heroe">
+<section class="heroe portada">
+  <div class="marco-cub" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   {ga(r, 'sagitario', 'heroe-ga', vel=0.18)}
   <div class="flotan" aria-hidden="true">{flotan}</div>
   <div class="wrap">
-    <div>
-      <p class="eyebrow aparece">Raíces de la ciencia · Volumen I</p>
-      <h1 class="aparece d1">Etimologías <em>matemáticas</em></h1>
+    <div class="titular">
+      <p class="serie aparece"><span>Raíces de la ciencia</span><b>Volumen I</b></p>
+      <h1 class="aparece d1"><span class="h-a">Etimologías</span> <em class="h-b">matemáticas</em></h1>
       <p class="sub aparece d2">De dónde vienen las palabras con que contamos, medimos y demostramos.</p>
+      <p class="firma-h aparece d2">Josep Font Jiménez</p>
       <p class="rotulo aparece d2" aria-hidden="true"><span class="rotador">{rota}</span></p>
       <div class="acciones aparece d3">
         <a class="btn claro" href="{r}libro/">Descubrir el libro <span class="flecha">→</span></a>
@@ -348,11 +399,17 @@ def inicio(r):
       </div>
     </div>
     <div class="escena">
+      <div class="halo" aria-hidden="true"></div>
       <div class="astrolabio" aria-hidden="true">{astrolabio()}</div>
       {libro3d(r, vivo=True, eager=True)}
     </div>
   </div>
-  <a class="baja" href="#indice">Descubrir</a>
+  <dl class="colofon aparece d3">
+    <div><dt>Capítulos</dt><dd>34</dd></div>
+    <div><dt>Términos definidos</dt><dd>819</dd></div>
+    <div><dt>Árboles de raíces</dt><dd>86</dd></div>
+    <div><dt>Publicación</dt><dd>2027</dd></div>
+  </dl>
 </section>
 
 {cinta()}
@@ -364,6 +421,22 @@ def inicio(r):
       <p>Cada palabra de las matemáticas guarda dentro una imagen antigua. Elige por dónde entrar.</p>
     </div>
     <nav class="indice-salas" aria-label="Secciones">{salas}</nav>
+  </div>
+</section>
+
+<section class="laboratorio">
+  {ga(r, 'kepler', 'der', vel=-0.12)}
+  <div class="wrap lab">
+    <div class="revela">
+      <p class="eyebrow">Laboratorio</p>
+      <h2>Pregúntale al libro <em>de dónde viene una palabra</em></h2>
+      <p>819 términos con su etimología y su definición, 86 árboles de raíces. Gratis, para clase o por curiosidad.</p>
+    </div>
+    <form class="lab-busca revela r2" action="{r}explorador/" method="get" role="search">
+      <label><span class="vh">Palabra</span><input name="q" type="search" placeholder="Escribe una palabra: tangente, cálculo, álgebra…" required></label>
+      <button class="btn claro" type="submit">Explorar <span class="flecha">→</span></button>
+      <p class="lab-ej">Prueba con <a href="{r}explorador/#t=algoritmo">algoritmo</a>, <a href="{r}explorador/#t=trapecio">trapecio</a>, <a href="{r}explorador/#t=parábola">parábola</a> o <a href="{r}explorador/#t=seno">seno</a>.</p>
+    </form>
   </div>
 </section>
 
@@ -530,7 +603,7 @@ def libro(r):
     <p>Cada capítulo se abre con un cuadro y una cita, y sigue con cuadros de raíces, las definiciones de los términos matemáticos, figuras hechas a medida y una columna de notas al margen con anécdotas y grabados. Termina con un resumen. Al final, apéndices con curvas con nombre, superficies notables y el alfabeto griego, una bibliografía con fuentes primarias y un índice alfabético.</p>
     <h2>Para quién es</h2>
     <p>Para el profesorado y el alumnado de secundaria y bachillerato, para quien estudia matemáticas o humanidades, para quien prepara oposiciones y para cualquiera a quien le guste saber de dónde vienen las palabras.</p>
-    <h2>Los 34 capítulos</h2>
+    <h2 id="capitulos" class="ancla">Los 34 capítulos</h2>
     <ol class="indice completo"><li><span class="nc">01</span>Sentarse, pisar y viajar</li><li><span class="nc">02</span>Operar: conducir, dar y arrastrar</li><li><span class="nc">03</span>Estar, poner, lanzar, correr y seguir</li><li><span class="nc">04</span>Tesis y factor: poner, hacer e ir</li><li><span class="nc">05</span>Llevar, conducir y lanzar</li><li><span class="nc">06</span>El ángulo: curvar, rodilla y filo</li><li><span class="nc">07</span>Romper, separar y resolver</li><li><span class="nc">08</span>Plegar y cortar</li><li><span class="nc">09</span>Ciclos y giros</li><li><span class="nc">10</span>Tender, tocar y verter</li><li><span class="nc">11</span>Rodar, doblar y pulir</li><li><span class="nc">12</span>Experiencia, evidencia y serie</li><li><span class="nc">13</span>Teorema y demostración</li><li><span class="nc">14</span>Conocer, enseñar, escribir y mostrar</li><li><span class="nc">15</span>Medir, mirar y cronometrar</li><li><span class="nc">16</span>Razón y lógos: contar, leer y padecer</li><li><span class="nc">17</span>Decir y demostrar</li><li><span class="nc">18</span>Número y cantidad</li><li><span class="nc">19</span>Igual, recto, pesado, bueno: los adjetivos griegos</li><li><span class="nc">20</span>Semejante, mayor y menor</li><li><span class="nc">21</span>Medio, parte y forma</li><li><span class="nc">22</span>Recto, otro, junto y lleno</li><li><span class="nc">23</span>Orden y totalidad</li><li><span class="nc">24</span>Igualdad, peso y equilibrio</li><li><span class="nc">25</span>Los números</li><li><span class="nc">26</span>Curvas, piedras y astros</li><li><span class="nc">27</span>Cuerpos y estructuras</li><li><span class="nc">28</span>Árboles, raíces y escalas</li><li><span class="nc">29</span>Círculo, cuerda y foco</li><li><span class="nc">30</span>Línea, punto y superficie</li><li><span class="nc">31</span>La herencia árabe</li><li><span class="nc">32</span>Nombres propios y mitos</li><li><span class="nc">33</span>Artefactos: los nombres de los instrumentos</li><li><span class="nc">34</span>El gerundivo: lo que ha de ser</li></ol>
     <p style="color:var(--tinta-suave)">Y al final, apéndices con curvas con nombre, superficies notables y el alfabeto griego, bibliografía con fuentes primarias e índice alfabético.</p>
     <div class="formato" style="background:var(--papel-2);margin-top:1.5rem"><h3>Capítulo de muestra</h3><p style="color:var(--tinta-suave)">El capítulo 7, <i>Romper, separar y resolver</i>, completo y gratis: léelo aquí o descárgalo en PDF.</p><div class="acciones"><a class="btn lleno" href="{r}muestra/">Leer el capítulo <span class="flecha">→</span></a><a class="btn linea" href="{r}muestras/capitulo-07-romper-separar-y-resolver.pdf" download>Descargar PDF</a></div></div>
@@ -597,7 +670,7 @@ def docentes(r):
 
 def autor(r):
     return f'''
-{cab_vista('El autor', 'Josep Font <em>Jiménez</em>', 'laurel', r)}
+{cab_vista('El autor', 'Josep Font <em>Jiménez</em>', 'Profesor de matemáticas de secundaria en Valencia y autor de la serie «Raíces de la ciencia».', 'laurel', r)}
 <section class="banda"><div class="wrap autor">
   <div class="monograma">{MONOGRAMA}</div>
   <div>
@@ -611,21 +684,78 @@ def autor(r):
 </div></section>
 '''
 
+SECCIONES_7 = [(1, 1, 'Apertura', 'Romper, separar y resolver'), (2, 4, '§ 7.1', 'Romper: la raíz *bhreg-'), (5, 5, '§ 7.2', 'Cribar y decidir: la raíz *krei-'),
+               (6, 7, '§ 7.3', 'Separar en partes: la raíz *weidh-'), (8, 9, '§ 7.4', 'Desatar: la raíz *leu-'), (10, 11, '§ 7.5', 'Desenrollar: la rueda latina'),
+               (12, 12, '§ 7.6', 'Resumen del capítulo'), (13, 13, 'Índice', 'Índice alfabético')]
+
 def muestra(r):
-    paginas = ''.join(f'<a class="hoja revela" href="{r}assets/img/muestra/p{i:02d}.webp" target="_blank" rel="noopener" aria-label="Página {i} a tamaño completo"><img src="{r}assets/img/muestra/p{i:02d}.webp" width="1075" height="1521" alt="Capítulo 7, página {i}" loading="{"eager" if i < 3 else "lazy"}" decoding="async"></a>' for i in range(1, 14))
+    secs = ''.join(f'<li><a href="#p={a}" data-n="{a}" data-hasta="{b}"><span>{n}</span>{t}</a></li>' for a, b, n, t in SECCIONES_7)
+    caps = ''.join(f'<li class="{"on" if k == 7 else ""}"><span>{k:02d}</span>' + (f'<a href="#p=1" data-n="1" data-hasta="13">{t}</a>' if k == 7 else f'<a href="{r}libro/#capitulos">{t}</a>') + '</li>' for k, t in enumerate(TEMAS, 1))
     return f'''
-{cab_vista('Capítulo de muestra · Capítulo 7', 'Romper, separar <em>y resolver</em>', 'De la raíz indoeuropea que significa romper salen la fracción, el fractal y la infracción. Un capítulo completo, gratis, tal como aparece en el libro.', 'kepler2', r)}
+{cab_vista('Leer gratis · Capítulo 7', 'Romper, separar <em>y resolver</em>', 'De la raíz que significa romper salen la fracción y el fractal; de la que significa cribar, el discriminante; de la que significa desatar, la solución. El capítulo completo, tal como aparece en el libro.', 'kepler2', r)}
 <section class="banda tostada lectura">
   <div class="wrap">
-    <div class="acciones barra-lectura revela">
-      <a class="btn lleno" href="{r}muestras/capitulo-07-romper-separar-y-resolver.pdf" download>Descargar el PDF <span class="flecha">↓</span></a>
-      <a class="btn linea" href="{r}libro/#comprar">Dónde comprar el libro</a>
+    <div class="lector" id="lector" data-paginas="13" data-base="{r}assets/img/muestra/" data-vista="doble">
+      <aside class="lt-indice" aria-label="Índice del capítulo">
+        <p class="eyebrow">En este capítulo</p>
+        <ol class="lt-secs">{secs}</ol>
+        <details class="lt-todos"><summary>Los 34 capítulos del libro</summary><ol>{caps}</ol></details>
+        <div class="acciones lt-acc">
+          <a class="btn lleno mini" href="{r}muestras/capitulo-07-romper-separar-y-resolver.pdf" download>Descargar PDF</a>
+          <a class="btn linea mini" href="{r}libro/#comprar">Comprar el libro</a>
+        </div>
+      </aside>
+      <div class="lt-principal">
+        <div class="lt-barra">
+          <button type="button" class="lt-prev" aria-label="Página anterior">←</button>
+          <p class="lt-num" aria-live="polite">Página 1 de 13</p>
+          <button type="button" class="lt-next" aria-label="Página siguiente">→</button>
+          <button type="button" class="lt-vista chip">Una página</button>
+        </div>
+        <div class="lt-escena"></div>
+        <p class="lt-ayuda">Usa las flechas del teclado o desliza el dedo para pasar página. Pulsa una página para ampliarla.</p>
+        <div class="lt-minis" aria-label="Miniaturas"></div>
+      </div>
     </div>
-    <div class="hojas">{paginas}</div>
-    <p class="nota-compra" style="text-align:center;margin-inline:auto">Pulsa en una página para verla a tamaño completo.</p>
+    <noscript><p class="aviso">Para hojear el capítulo hace falta JavaScript. También puedes <a href="{r}muestras/capitulo-07-romper-separar-y-resolver.pdf">descargar el PDF</a>.</p></noscript>
   </div>
 </section>
+<div class="lt-zoom" id="lt-zoom" hidden role="dialog" aria-modal="true" aria-label="Página ampliada"><button type="button" class="lt-cerrar" aria-label="Cerrar">×</button><img alt=""></div>
 {bloque_boletin(r)}
+'''
+
+def explorador(r):
+    return f'''
+{cab_vista('Laboratorio · Explorador de palabras', 'De dónde viene <em>cada palabra</em>', 'Los 819 términos del libro con su etimología y su definición, y sus 86 árboles de raíces. Busca una palabra, filtra por lengua o por capítulo y sigue su familia.', 'kepler', r)}
+<section class="banda explorador" id="explorador">
+  <div class="wrap">
+    <div class="ex-busca revela">
+      <label class="ex-campo"><span class="vh">Buscar una palabra</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="ex-q" type="search" placeholder="Busca: fracción, parábola, frangere, «rotura»…" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="ex-filtros">
+        <div class="chips" id="ex-lenguas" role="group" aria-label="Filtrar por lengua"></div>
+        <label class="ex-sel"><span class="vh">Capítulo</span><select id="ex-cap"><option value="">Todos los capítulos</option></select></label>
+        <button type="button" class="btn linea mini" id="ex-azar">Palabra al azar</button>
+      </div>
+    </div>
+    <div class="ex-cuerpo">
+      <div class="ex-col"><p class="ex-cuenta" id="ex-cuenta" aria-live="polite">Cargando el léxico…</p><ul class="ex-lista" id="ex-lista"></ul></div>
+      <article class="ex-ficha" id="ex-ficha" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+<section class="banda tostada">
+  {ga(r, 'capitel_jonico', 'der', vel=-0.1)}
+  <div class="wrap">
+    <div class="cabecera-sec">
+      <div><p class="eyebrow">Árboles de raíces</p><h2>Una raíz, <em>muchas ramas</em></h2></div>
+      <p>Cada árbol parte de una raíz y se abre en dos ramas, normalmente la latina y la griega. Las palabras subrayadas tienen ficha en el explorador. <span class="ex-cuenta" id="ex-cuenta-r"></span></p>
+    </div>
+    <div class="arboles" id="ex-arboles"></div>
+  </div>
+</section>
 '''
 
 def contacto(r):
@@ -665,7 +795,18 @@ pagina('serie/index.html', 'serie', 'La serie', 'La serie «Raíces de la cienci
 pagina('palabra/index.html', 'palabra', 'Palabra de la semana', 'Cada semana, la etimología de una palabra de las matemáticas, con su figura.', palabra)
 pagina('docentes/index.html', 'docentes', 'Para docentes', 'Etimologías matemáticas en el aula de secundaria y bachillerato: fichas, charlas y ejemplares para la biblioteca.', docentes)
 pagina('autor/index.html', 'autor', 'El autor', 'Josep Font Jiménez, profesor de matemáticas de secundaria en Valencia y autor de la serie «Raíces de la ciencia».', autor)
-pagina('muestra/index.html', 'muestra', 'Capítulo de muestra', 'Lee gratis el capítulo 7 de Etimologías matemáticas, «Romper, separar y resolver»: fracción, fractal, discriminante, disolver y más.', muestra)
+pagina('muestra/index.html', 'muestra', 'Capítulo de muestra', 'Lee gratis el capítulo 7 de Etimologías matemáticas, «Romper, separar y resolver»: fracción, fractal, discriminante, disolver y más.', muestra, js='lector.js')
+pagina('explorador/index.html', 'explorador', 'Explorador de palabras', 'Busca entre los 819 términos de Etimologías matemáticas: etimología, definición, raíz indoeuropea, latina, griega o árabe y familia de palabras.', explorador, js='explorador.js')
 pagina('contacto/index.html', 'contacto', 'Contacto y prensa', 'Contacto para prensa y radio, librerías, centros educativos, charlas y presentaciones.', contacto)
 pagina('404.html', '404', 'Página no encontrada', DESC, no_encontrada)
+print('ok')
+
+# Mapa del sitio y robots
+with open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+    for u in PAGINAS_MAPA:
+        f.write(f'  <url><loc>{u}</loc></url>\n')
+    f.write('</urlset>\n')
+with open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8') as f:
+    f.write('User-agent: *\nAllow: /\n\nSitemap: ' + SITE + 'sitemap.xml\n')
 print('ok')

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-raiz="../">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,6 +8,10 @@
 <meta name="author" content="Josep Font Jiménez">
 <meta name="theme-color" content="#6E2B1F">
 <link rel="canonical" href="https://jofontji-lang.github.io/raices-de-la-ciencia/muestra/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cubierta de Etimologías matemáticas, de Josep Font Jiménez">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://jofontji-lang.github.io/raices-de-la-ciencia/#web", "name": "Raíces de la ciencia", "url": "https://jofontji-lang.github.io/raices-de-la-ciencia/", "inLanguage": "es", "publisher": {"@id": "https://jofontji-lang.github.io/raices-de-la-ciencia/autor/#persona"}, "potentialAction": {"@type": "SearchAction", "target": "https://jofontji-lang.github.io/raices-de-la-ciencia/explorador/?q={busqueda}", "query-input": "required name=busqueda"}}, {"@type": "Person", "@id": "https://jofontji-lang.github.io/raices-de-la-ciencia/autor/#persona", "name": "Josep Font Jiménez", "jobTitle": "Profesor de matemáticas de secundaria", "url": "https://jofontji-lang.github.io/raices-de-la-ciencia/autor/"}, {"@type": "BookSeries", "@id": "https://jofontji-lang.github.io/raices-de-la-ciencia/serie/#serie", "name": "Raíces de la ciencia", "author": {"@id": "https://jofontji-lang.github.io/raices-de-la-ciencia/autor/#persona"}, "inLanguage": "es", "url": "https://jofontji-lang.github.io/raices-de-la-ciencia/serie/"}, {"@type": "Book", "@id": "https://jofontji-lang.github.io/raices-de-la-ciencia/libro/#libro", "name": "Etimologías matemáticas", "alternativeHeadline": "De dónde vienen las palabras con que contamos, medimos y demostramos", "author": {"@id": "https://jofontji-lang.github.io/raices-de-la-ciencia/autor/#persona"}, "inLanguage": "es", "isPartOf": {"@id": "https://jofontji-lang.github.io/raices-de-la-ciencia/serie/#serie"}, "position": 1, "url": "https://jofontji-lang.github.io/raices-de-la-ciencia/libro/", "image": "https://jofontji-lang.github.io/raices-de-la-ciencia/assets/img/portada-1084.webp", "genre": "Divulgación científica", "about": ["Etimología", "Matemáticas", "Historia de la ciencia"], "description": "Las palabras de las matemáticas agrupadas por familias de raíces indoeuropeas, latinas, griegas y árabes, en 34 capítulos."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Raíces de la ciencia", "item": "https://jofontji-lang.github.io/raices-de-la-ciencia/"}, {"@type": "ListItem", "position": 2, "name": "Capítulo de muestra", "item": "https://jofontji-lang.github.io/raices-de-la-ciencia/muestra/"}]}, {"@type": "Chapter", "name": "Romper, separar y resolver", "position": 7, "isPartOf": {"@id": "https://jofontji-lang.github.io/raices-de-la-ciencia/libro/#libro"}, "url": "https://jofontji-lang.github.io/raices-de-la-ciencia/muestra/", "isAccessibleForFree": true, "encoding": {"@type": "MediaObject", "contentUrl": "https://jofontji-lang.github.io/raices-de-la-ciencia/muestras/capitulo-07-romper-separar-y-resolver.pdf", "encodingFormat": "application/pdf"}}]}</script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Raíces de la ciencia">
@@ -18,11 +22,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/cormorant-garamond-latin-7a03ba.woff2" as="font" type="font/woff2" crossorigin>
+
 <link rel="stylesheet" href="../assets/css/fuentes.css">
 <link rel="stylesheet" href="../assets/css/estilo.css">
 <script>document.documentElement.classList.add("js")</script>
 <script src="../assets/js/config.js" defer></script>
 <script src="../assets/js/web.js" defer></script>
+<script src="../assets/js/lector.js" defer></script>
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
@@ -34,24 +40,42 @@
     </a>
     <div class="menu-der">
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
-      <nav class="menu" id="menu" aria-label="Principal"><a href="../libro/">El libro</a><a href="../serie/">La serie</a><a href="../palabra/">Palabra de la semana</a><a href="../docentes/">Docentes</a><a href="../autor/">Autor</a><a href="../contacto/">Contacto</a></nav>
+      <nav class="menu" id="menu" aria-label="Principal"><a href="../libro/">El libro</a><a href="../explorador/">Explorador</a><a href="../muestra/" aria-current="page">Leer gratis</a><a href="../serie/">La serie</a><a href="../palabra/">Palabra de la semana</a><a href="../docentes/">Docentes</a><a href="../autor/">Autor</a><a href="../contacto/">Contacto</a></nav>
       <a class="btn lleno mini" href="../libro/#comprar">Comprar</a>
     </div>
   </div>
 </header>
 <main id="contenido">
 
-<section class="cab-vista"><div class="ga der-cab" data-vel="-0.12" aria-hidden="true" style="-webkit-mask-image:url(../assets/img/grabados/kepler2.webp);mask-image:url(../assets/img/grabados/kepler2.webp)"></div><div class="wrap"><p class="eyebrow revela">Capítulo de muestra · Capítulo 7</p><h1 class="revela r1">Romper, separar <em>y resolver</em></h1><p class="entrada revela r2">De la raíz indoeuropea que significa romper salen la fracción, el fractal y la infracción. Un capítulo completo, gratis, tal como aparece en el libro.</p></div></section>
+<section class="cab-vista"><div class="ga der-cab" data-vel="-0.12" aria-hidden="true" style="-webkit-mask-image:url(../assets/img/grabados/kepler2.webp);mask-image:url(../assets/img/grabados/kepler2.webp)"></div><div class="wrap"><nav class="migas" aria-label="Estás en"><a href="../">Raíces de la ciencia</a><span aria-hidden="true">›</span><span aria-current="page">Romper, separar y resolver</span></nav><p class="eyebrow revela">Leer gratis · Capítulo 7</p><h1 class="revela r1">Romper, separar <em>y resolver</em></h1><p class="entrada revela r2">De la raíz que significa romper salen la fracción y el fractal; de la que significa cribar, el discriminante; de la que significa desatar, la solución. El capítulo completo, tal como aparece en el libro.</p><div class="filete" aria-hidden="true"><svg viewBox="0 0 120 12"><path d="M0 6h48M72 6h48" stroke="currentColor" stroke-width=".8"/><circle cx="60" cy="6" r="3.2" fill="none" stroke="currentColor"/><circle cx="51" cy="6" r="1.2" fill="currentColor"/><circle cx="69" cy="6" r="1.2" fill="currentColor"/></svg></div></div></section>
 <section class="banda tostada lectura">
   <div class="wrap">
-    <div class="acciones barra-lectura revela">
-      <a class="btn lleno" href="../muestras/capitulo-07-romper-separar-y-resolver.pdf" download>Descargar el PDF <span class="flecha">↓</span></a>
-      <a class="btn linea" href="../libro/#comprar">Dónde comprar el libro</a>
+    <div class="lector" id="lector" data-paginas="13" data-base="../assets/img/muestra/" data-vista="doble">
+      <aside class="lt-indice" aria-label="Índice del capítulo">
+        <p class="eyebrow">En este capítulo</p>
+        <ol class="lt-secs"><li><a href="#p=1" data-n="1" data-hasta="1"><span>Apertura</span>Romper, separar y resolver</a></li><li><a href="#p=2" data-n="2" data-hasta="4"><span>§ 7.1</span>Romper: la raíz *bhreg-</a></li><li><a href="#p=5" data-n="5" data-hasta="5"><span>§ 7.2</span>Cribar y decidir: la raíz *krei-</a></li><li><a href="#p=6" data-n="6" data-hasta="7"><span>§ 7.3</span>Separar en partes: la raíz *weidh-</a></li><li><a href="#p=8" data-n="8" data-hasta="9"><span>§ 7.4</span>Desatar: la raíz *leu-</a></li><li><a href="#p=10" data-n="10" data-hasta="11"><span>§ 7.5</span>Desenrollar: la rueda latina</a></li><li><a href="#p=12" data-n="12" data-hasta="12"><span>§ 7.6</span>Resumen del capítulo</a></li><li><a href="#p=13" data-n="13" data-hasta="13"><span>Índice</span>Índice alfabético</a></li></ol>
+        <details class="lt-todos"><summary>Los 34 capítulos del libro</summary><ol><li class=""><span>01</span><a href="../libro/#capitulos">Sentarse, pisar y viajar</a></li><li class=""><span>02</span><a href="../libro/#capitulos">Operar: conducir, dar y arrastrar</a></li><li class=""><span>03</span><a href="../libro/#capitulos">Estar, poner, lanzar, correr y seguir</a></li><li class=""><span>04</span><a href="../libro/#capitulos">Tesis y factor: poner, hacer e ir</a></li><li class=""><span>05</span><a href="../libro/#capitulos">Llevar, conducir y lanzar</a></li><li class=""><span>06</span><a href="../libro/#capitulos">El ángulo: curvar, rodilla y filo</a></li><li class="on"><span>07</span><a href="#p=1" data-n="1" data-hasta="13">Romper, separar y resolver</a></li><li class=""><span>08</span><a href="../libro/#capitulos">Plegar y cortar</a></li><li class=""><span>09</span><a href="../libro/#capitulos">Ciclos y giros</a></li><li class=""><span>10</span><a href="../libro/#capitulos">Tender, tocar y verter</a></li><li class=""><span>11</span><a href="../libro/#capitulos">Rodar, doblar y pulir</a></li><li class=""><span>12</span><a href="../libro/#capitulos">Experiencia, evidencia y serie</a></li><li class=""><span>13</span><a href="../libro/#capitulos">Teorema y demostración</a></li><li class=""><span>14</span><a href="../libro/#capitulos">Conocer, enseñar, escribir y mostrar</a></li><li class=""><span>15</span><a href="../libro/#capitulos">Medir, mirar y cronometrar</a></li><li class=""><span>16</span><a href="../libro/#capitulos">Razón y lógos: contar, leer y padecer</a></li><li class=""><span>17</span><a href="../libro/#capitulos">Decir y demostrar</a></li><li class=""><span>18</span><a href="../libro/#capitulos">Número y cantidad</a></li><li class=""><span>19</span><a href="../libro/#capitulos">Igual, recto, pesado, bueno: los adjetivos griegos</a></li><li class=""><span>20</span><a href="../libro/#capitulos">Semejante, mayor y menor</a></li><li class=""><span>21</span><a href="../libro/#capitulos">Medio, parte y forma</a></li><li class=""><span>22</span><a href="../libro/#capitulos">Recto, otro, junto y lleno</a></li><li class=""><span>23</span><a href="../libro/#capitulos">Orden y totalidad</a></li><li class=""><span>24</span><a href="../libro/#capitulos">Igualdad, peso y equilibrio</a></li><li class=""><span>25</span><a href="../libro/#capitulos">Los números</a></li><li class=""><span>26</span><a href="../libro/#capitulos">Curvas, piedras y astros</a></li><li class=""><span>27</span><a href="../libro/#capitulos">Cuerpos y estructuras</a></li><li class=""><span>28</span><a href="../libro/#capitulos">Árboles, raíces y escalas</a></li><li class=""><span>29</span><a href="../libro/#capitulos">Círculo, cuerda y foco</a></li><li class=""><span>30</span><a href="../libro/#capitulos">Línea, punto y superficie</a></li><li class=""><span>31</span><a href="../libro/#capitulos">La herencia árabe</a></li><li class=""><span>32</span><a href="../libro/#capitulos">Nombres propios y mitos</a></li><li class=""><span>33</span><a href="../libro/#capitulos">Artefactos: los nombres de los instrumentos</a></li><li class=""><span>34</span><a href="../libro/#capitulos">El gerundivo: lo que ha de ser</a></li></ol></details>
+        <div class="acciones lt-acc">
+          <a class="btn lleno mini" href="../muestras/capitulo-07-romper-separar-y-resolver.pdf" download>Descargar PDF</a>
+          <a class="btn linea mini" href="../libro/#comprar">Comprar el libro</a>
+        </div>
+      </aside>
+      <div class="lt-principal">
+        <div class="lt-barra">
+          <button type="button" class="lt-prev" aria-label="Página anterior">←</button>
+          <p class="lt-num" aria-live="polite">Página 1 de 13</p>
+          <button type="button" class="lt-next" aria-label="Página siguiente">→</button>
+          <button type="button" class="lt-vista chip">Una página</button>
+        </div>
+        <div class="lt-escena"></div>
+        <p class="lt-ayuda">Usa las flechas del teclado o desliza el dedo para pasar página. Pulsa una página para ampliarla.</p>
+        <div class="lt-minis" aria-label="Miniaturas"></div>
+      </div>
     </div>
-    <div class="hojas"><a class="hoja revela" href="../assets/img/muestra/p01.webp" target="_blank" rel="noopener" aria-label="Página 1 a tamaño completo"><img src="../assets/img/muestra/p01.webp" width="1075" height="1521" alt="Capítulo 7, página 1" loading="eager" decoding="async"></a><a class="hoja revela" href="../assets/img/muestra/p02.webp" target="_blank" rel="noopener" aria-label="Página 2 a tamaño completo"><img src="../assets/img/muestra/p02.webp" width="1075" height="1521" alt="Capítulo 7, página 2" loading="eager" decoding="async"></a><a class="hoja revela" href="../assets/img/muestra/p03.webp" target="_blank" rel="noopener" aria-label="Página 3 a tamaño completo"><img src="../assets/img/muestra/p03.webp" width="1075" height="1521" alt="Capítulo 7, página 3" loading="lazy" decoding="async"></a><a class="hoja revela" href="../assets/img/muestra/p04.webp" target="_blank" rel="noopener" aria-label="Página 4 a tamaño completo"><img src="../assets/img/muestra/p04.webp" width="1075" height="1521" alt="Capítulo 7, página 4" loading="lazy" decoding="async"></a><a class="hoja revela" href="../assets/img/muestra/p05.webp" target="_blank" rel="noopener" aria-label="Página 5 a tamaño completo"><img src="../assets/img/muestra/p05.webp" width="1075" height="1521" alt="Capítulo 7, página 5" loading="lazy" decoding="async"></a><a class="hoja revela" href="../assets/img/muestra/p06.webp" target="_blank" rel="noopener" aria-label="Página 6 a tamaño completo"><img src="../assets/img/muestra/p06.webp" width="1075" height="1521" alt="Capítulo 7, página 6" loading="lazy" decoding="async"></a><a class="hoja revela" href="../assets/img/muestra/p07.webp" target="_blank" rel="noopener" aria-label="Página 7 a tamaño completo"><img src="../assets/img/muestra/p07.webp" width="1075" height="1521" alt="Capítulo 7, página 7" loading="lazy" decoding="async"></a><a class="hoja revela" href="../assets/img/muestra/p08.webp" target="_blank" rel="noopener" aria-label="Página 8 a tamaño completo"><img src="../assets/img/muestra/p08.webp" width="1075" height="1521" alt="Capítulo 7, página 8" loading="lazy" decoding="async"></a><a class="hoja revela" href="../assets/img/muestra/p09.webp" target="_blank" rel="noopener" aria-label="Página 9 a tamaño completo"><img src="../assets/img/muestra/p09.webp" width="1075" height="1521" alt="Capítulo 7, página 9" loading="lazy" decoding="async"></a><a class="hoja revela" href="../assets/img/muestra/p10.webp" target="_blank" rel="noopener" aria-label="Página 10 a tamaño completo"><img src="../assets/img/muestra/p10.webp" width="1075" height="1521" alt="Capítulo 7, página 10" loading="lazy" decoding="async"></a><a class="hoja revela" href="../assets/img/muestra/p11.webp" target="_blank" rel="noopener" aria-label="Página 11 a tamaño completo"><img src="../assets/img/muestra/p11.webp" width="1075" height="1521" alt="Capítulo 7, página 11" loading="lazy" decoding="async"></a><a class="hoja revela" href="../assets/img/muestra/p12.webp" target="_blank" rel="noopener" aria-label="Página 12 a tamaño completo"><img src="../assets/img/muestra/p12.webp" width="1075" height="1521" alt="Capítulo 7, página 12" loading="lazy" decoding="async"></a><a class="hoja revela" href="../assets/img/muestra/p13.webp" target="_blank" rel="noopener" aria-label="Página 13 a tamaño completo"><img src="../assets/img/muestra/p13.webp" width="1075" height="1521" alt="Capítulo 7, página 13" loading="lazy" decoding="async"></a></div>
-    <p class="nota-compra" style="text-align:center;margin-inline:auto">Pulsa en una página para verla a tamaño completo.</p>
+    <noscript><p class="aviso">Para hojear el capítulo hace falta JavaScript. También puedes <a href="../muestras/capitulo-07-romper-separar-y-resolver.pdf">descargar el PDF</a>.</p></noscript>
   </div>
 </section>
+<div class="lt-zoom" id="lt-zoom" hidden role="dialog" aria-modal="true" aria-label="Página ampliada"><button type="button" class="lt-cerrar" aria-label="Cerrar">×</button><img alt=""></div>
 <section class="boletin">
   <div class="ga der" data-vel="-0.12" aria-hidden="true" style="-webkit-mask-image:url(../assets/img/grabados/telar.webp);mask-image:url(../assets/img/grabados/telar.webp)"></div>
   <span class="letra" aria-hidden="true">λ</span>
@@ -74,12 +98,16 @@
 </main>
 <footer>
   <div class="wrap">
-    <div class="pie-sup">
-      <div><b>Raíces de la ciencia</b><p style="max-width:22rem;line-height:1.6">Divulgación sobre el origen de las palabras de la ciencia, por Josep Font Jiménez.</p></div>
-      <div><h4>Libros</h4><ul><li><a href="../libro/">Etimologías matemáticas</a></li><li><a href="../serie/">La serie</a></li><li><a href="../palabra/">Palabra de la semana</a></li><li><a href="../muestra/">Capítulo de muestra</a></li><li><a href="../libro/#comprar">Dónde comprarlo</a></li></ul></div>
-      <div><h4>Información</h4><ul><li><a href="../docentes/">Para docentes</a></li><li><a href="../autor/">El autor</a></li><li><a href="../contacto/">Contacto y prensa</a></li></ul></div>
+    <div class="sello">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="32" cy="32" r="26.5" fill="none" stroke="currentColor" stroke-width=".4"/><path d="M32 12 V42 M32 42 C25 45 20 49 17 54 M32 42 C39 45 44 49 47 54 M32 42 V56 M32 27 C27 23 22 23 18 25 M32 21 C37 17 42 17 46 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <div><b>Raíces de la ciencia</b><p>Una serie de divulgación de Josep Font Jiménez sobre el origen de las palabras de la ciencia.</p></div>
     </div>
-    <div class="pie-inf"><span>© <span data-anio>2026</span> Josep Font Jiménez. Textos e ilustraciones de esta web, todos los derechos reservados.</span><span>Web sin cookies ni seguimiento</span></div>
+    <div class="pie-sup">
+      <div><h4>La serie</h4><ul class="vols"><li><span>Vol. I</span><a href="../libro/">Etimologías matemáticas</a><small>En revisión final · 2027</small></li><li><span>Vol. II</span>Etimologías biológicas<small>En preparación</small></li><li><span>Vol. III</span>Etimologías físicas y químicas<small>En preparación</small></li></ul></div>
+      <div><h4>Leer y explorar</h4><ul><li><a href="../muestra/">Capítulo de muestra</a></li><li><a href="../explorador/">Explorador de palabras</a></li><li><a href="../palabra/">Palabra de la semana</a></li><li><a href="../libro/#comprar">Dónde comprarlo</a></li></ul></div>
+      <div><h4>Información</h4><ul><li><a href="../docentes/">Para docentes</a></li><li><a href="../autor/">El autor</a></li><li><a href="../contacto/">Contacto y prensa</a></li></ul><ul class="redes" data-redes></ul></div>
+    </div>
+    <div class="pie-inf"><span>© <span data-anio>2026</span> Josep Font Jiménez. Textos, grabados y figuras de esta web, todos los derechos reservados.</span><span>Web sin cookies ni seguimiento</span></div>
   </div>
 </footer>
 </body>
